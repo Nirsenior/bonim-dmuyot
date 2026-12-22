@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בונים את הדמויות במדור</title>
-<meta name="description" content="בונה דמויות צ׳יבי מצוירות לראש צוות, מנהל מוצר וראש מדור. בוחרים תסרוקת, צבעים, זקן, כיסוי ראש ולבוש, מחלקים נקודות יכולת וכותבים חוזה. כל הדמויות נשמרות לגלריה משותפת.">
+<meta name="description" content="בונה דמויות צ׳יבי מצוירות לראש צוות, מנהל מוצר וראש מדור. בוחרים תסרוקת, צבעים, זקן, כיסוי ראש ולבוש, מחלקים נקודות ליכולות וכותבים חוזה. כל הדמויות נשמרות לגלריה משותפת.">
 <script>
 window.RZ_CONFIG = {
   url: "https://mybjttubecmujkspcomk.supabase.co",
@@ -45,7 +45,7 @@ header p{margin:6px 0 0;color:#c9c3e8;max-width:58ch}
 .roles .pbtn[aria-selected=true]{background:var(--gold);box-shadow:inset -3px -3px 0 #b58f1f,inset 3px 3px 0 #fff0b0}
 </style>
 <header><div class="wrap">
-<div><h1>בונים את הדמויות במדור</h1><p>בוחרים תפקיד, בונים לו דמות, מחלקים נקודות יכולת וכותבים חוזה. בסוף שומרים לגלריה של כולם.</p></div>
+<div><h1>בונים את הדמויות במדור</h1><p>בוחרים תפקיד, בונים לו דמות, מחלקים נקודות ליכולות וכותבים חוזה. בסוף שומרים לגלריה של כולם.</p></div>
 <div class="roles" role="tablist" id="roles"></div>
 </div></header>
 
@@ -134,12 +134,12 @@ textarea.fld{min-height:88px;resize:vertical}
 <div class="pane" id="p_skills" hidden>
 <div class="g2">
 <div><label class="lbl" for="nick">כינוי לדמות</label><input class="fld" type="text" id="nick" maxlength="20"></div>
-<div><label class="lbl" for="arch">מקצוע</label><select class="fld" id="arch"></select><div class="hint" id="archDesc"></div></div>
+<div><label class="lbl" for="arch">סגנון</label><select class="fld" id="arch"></select><div class="hint" id="archDesc"></div></div>
 </div>
-<div class="ap"><span>נקודות יכולת לחלוקה</span><b class="num" id="left">0</b></div>
+<div class="ap"><span>נקודות שנשארו לחלק</span><b class="num" id="left">0</b></div>
 <div id="stats"></div>
-<p class="hint">יכולות ״ליבה״ שוקלות יותר ברמה (LV) של התפקיד.</p>
-<span class="lbl">תכונות מיוחדות (עד 3)</span>
+<p class="hint">יכולות שמסומנות ״חשוב״ שוקלות יותר בציון (LV) של התפקיד.</p>
+<span class="lbl">תכונות בולטות (עד 3)</span>
 <div class="chips" id="traits"></div>
 </div>
 
@@ -199,18 +199,18 @@ textarea.fld{min-height:88px;resize:vertical}
 const BUDGET=450,MIN=40,MAX=99,STEP=5;
 const ROLES={
  rashatz:{name:'ר״צ',full:'ראש צוות',ph:'למשל: הקפטן',
-  stats:[['tech','מקצוע','שליטה טכנית בתחום',1.5],['lead','הובלה','בונה ומפתח אנשים',2],['dec','החלטה','עצמאות והכרעה תחת לחץ',1.5],['talk','שיח','תקשורת, שקיפות ומשוב',1],['field','שטח','חיבור לשדה הקרב ולמשתמש',1],['inno','חדשנות','AI, למידה וכלים חדשים',1]],
+  stats:[['tech','טכני','מבין לעומק את התחום של הצוות',1.5],['lead','פיקוד','מוביל את הצוות ומגדל את האנשים',2],['dec','החלטות','מחליט לבד, גם כשיש לחץ',1.5],['talk','תקשורת','מדבר פתוח ונותן פידבק',1],['field','מבצעי','מכיר את הלוחם ואת שדה הקרב',1],['inno','למידה','לומד מהר ועובד עם AI',1]],
   exp:'מה הוא מצפה מהחיילים שלו',give:'מה החיילים יכולים לצפות ממנו'},
  pm:{name:'מנהל מוצר',full:'מנהל מוצר',ph:'למשל: הקול של הלוחם',
-  stats:[['user','משתמש','מבין את הלוחם והצורך המבצעי',2],['prio','תעדוף','יודע לומר לא ולבנות מפת דרכים',1.5],['tech','טכני','מבין מה הפיתוח באמת דורש',1],['talk','שיח','מתווך בין שטח, צוות והנהלה',1.5],['ship','ביצוע','מביא לשטח וסוגר מעגלים',1],['data','נתונים','מחליט לפי מדדים ומשוב',1]],
-  exp:'מה הוא מצפה מהצוות והמפתחים',give:'מה הצוות יכול לצפות ממנו'},
+  stats:[['user','משתמש','מכיר את הלוחם ויודע מה הוא באמת צריך',2],['prio','תעדוף','יודע להגיד לא ולבנות תוכנית עבודה',1.5],['tech','טכני','מבין מה הפיתוח דורש',1],['talk','תקשורת','מחבר בין השטח, הצוות וההנהלה',1.5],['ship','ביצוע','מביא את המוצר לשטח וסוגר קצוות',1],['data','נתונים','מחליט לפי מספרים ופידבק מהשטח',1]],
+  exp:'מה הוא מצפה מהצוות ומהמפתחים',give:'מה הצוות יכול לצפות ממנו'},
  ramad:{name:'רמ״ד',full:'ראש מדור',ph:'למשל: המאמן הראשי',
-  stats:[['vis','חזון','רואה לאן שדה הקרב הולך',2],['lead','הובלה','מוביל מפקדים ובונה תרבות',1.5],['dec','החלטה','מכריע ולוקח אחריות',1.5],['sys','מערכת','עובד מול ממונים, לקוחות ושותפים',1],['ppl','אנשים','מגדל ראשי צוותים ומחליפים',1],['inno','חדשנות','מניע למידה ו-AI במדור',1]],
+  stats:[['vis','חזון','יודע לאן המדור צריך ללכת',2],['lead','פיקוד','מוביל את ראשי הצוותים ובונה תרבות',1.5],['dec','החלטות','מחליט ולוקח אחריות',1.5],['sys','קשרים','עובד טוב מול הענף, הלקוחות והשותפים',1],['ppl','אנשים','מגדל את המפקדים הבאים',1],['inno','למידה','דוחף את המדור ללמוד ולעבוד עם AI',1]],
   exp:'מה הוא מצפה מראשי הצוותים ומהמדור',give:'מה המדור יכול לצפות ממנו'}
 };
 const RK=Object.keys(ROLES);
-const ARCH=[['coach','המאמן','מפתח את האנשים שלו, מגדל מחליפים ונותן להם לטעות'],['capt','הקפטן','מוביל מהחזית, ראשון בעבודה הקשה ובשטח'],['arch','הארכיטקט','המומחה שכולם באים אליו עם הבעיה הקשה'],['link','המחבר','מחבר בין הצוות, הלקוחות בשטח וההנהלה']];
-const TRAITS=['מאציל סמכויות','נותן את ה״למה״','חוגג הצלחות קטנות','מגן על הצוות','בונה מחליף','מוביל מהחזית','לומד מהר','מחובר לשטח','מחליט תחת לחץ','אומר את האמת','סוגר מעגלים','מוביל ב-AI','יודע לומר לא','חושב משתמש'];
+const ARCH=[['coach','המאמן','מפתח את האנשים שלו ונותן להם מקום לטעות'],['capt','הקפטן','מוביל מקדימה, ראשון בעבודה הקשה'],['arch','המומחה','כולם באים אליו עם הבעיה הכי קשה'],['link','המחבר','מחבר בין הצוות, השטח וההנהלה']];
+const TRAITS=['סומך על הצוות','מסביר את ה״למה״','חוגג הצלחות קטנות','מגבה את האנשים שלו','מכין מחליף','מוביל מקדימה','לומד מהר','מכיר את השטח','שומר על קור רוח','אומר את האמת','סוגר קצוות','מוביל ב-AI','יודע להגיד לא','חושב על המשתמש'];
 
 const SKIN=['#f6d5b8','#ecbf98','#d9a273','#b97f50','#8d5a35','#5f3b22'];
 const HAIRC=['#1c1714','#3b2618','#6b4226','#c89a45','#e3c77a','#a8492a','#8c8c8c','#ece9e2','#2f6fd6','#d94f93','#2e9a63'];
@@ -383,7 +383,7 @@ function paint(){
  for(const b of $('roles').children)b.setAttribute('aria-selected',b.dataset.r===S.role);
  for(const b of $('tabs').children){const on=b.dataset.p===S.tab;b.setAttribute('aria-selected',on);$('p_'+b.dataset.p).hidden=!on;}
  $('l_expect').textContent=r.exp;$('l_give').textContent=r.give;$('nick').placeholder=r.ph;
- $('stats').innerHTML=r.stats.map(s=>`<div class="stat"><div>${s[1]}${s[3]>1?' <span class="core">ליבה</span>':''}<small>${s[2]}</small></div><div class="bar"><i id="b_${s[0]}"></i></div><button class="pbtn" type="button" data-k="${s[0]}" data-d="-1" aria-label="להוריד ${s[1]}">−</button><button class="pbtn" type="button" data-k="${s[0]}" data-d="1" aria-label="להעלות ${s[1]}">+</button><output class="num" id="o_${s[0]}"></output></div>`).join('');
+ $('stats').innerHTML=r.stats.map(s=>`<div class="stat"><div>${s[1]}${s[3]>1?' <span class="core">חשוב</span>':''}<small>${s[2]}</small></div><div class="bar"><i id="b_${s[0]}"></i></div><button class="pbtn" type="button" data-k="${s[0]}" data-d="-1" aria-label="להוריד ${s[1]}">−</button><button class="pbtn" type="button" data-k="${s[0]}" data-d="1" aria-label="להעלות ${s[1]}">+</button><output class="num" id="o_${s[0]}"></output></div>`).join('');
  $('nick').value=c.nick;$('arch').value=c.arch;
  for(const k of['resp','expect','give','red'])$(k).value=c[k];
  hist=[];$('undo').disabled=true;
@@ -408,14 +408,14 @@ $('stats').addEventListener('click',e=>{
  const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d,c=C();
  const left=BUDGET-used(S.role,c.stats);let v=c.stats[k]+d*STEP;
  if(d>0)v=Math.min(v,c.stats[k]+left,MAX);v=Math.max(MIN,Math.min(MAX,v));
- if(v===c.stats[k]){$('status').textContent=d>0?'אין עוד נקודות: הורידו ביכולת אחרת':'';return;}
+ if(v===c.stats[k]){$('status').textContent=d>0?'נגמרו הנקודות. כדי להעלות כאן, צריך להוריד ביכולת אחרת':'';return;}
  c.stats[k]=v;touch();render();
 });
 $('traits').addEventListener('click',e=>{
  const t=e.target.closest('button')?.dataset.t;if(!t)return;const c=C();
  if(c.traits.includes(t))c.traits=c.traits.filter(x=>x!==t);
  else if(c.traits.length<3)c.traits.push(t);
- else{$('status').textContent='אפשר לבחור עד 3 תכונות מיוחדות';return;}
+ else{$('status').textContent='אפשר לבחור עד 3 תכונות';return;}
  touch();render();
 });
 $('f').addEventListener('input',e=>{const id=e.target.id;if(['nick','resp','expect','give','red'].includes(id)){C()[id]=e.target.value;touch();render();}});
