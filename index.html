@@ -114,6 +114,10 @@ textarea.fld{min-height:88px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:40px;padding:6px 10px;border:3px solid var(--wood);background:#fff7e4;cursor:pointer;font-weight:700}
 .chips button[aria-pressed=true]{background:var(--gold);font-weight:900}
+.chips button.own::before{content:"✎ ";font-weight:400}
+.addt{margin-top:12px}
+.addrow{display:flex;gap:8px}
+.addrow .fld{flex:1}
 .save{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:16px;padding-top:14px;border-top:4px solid var(--wood)}
 #status{color:var(--mut);font-weight:700}
 .hint{color:var(--mut);font-size:14px}
@@ -141,6 +145,7 @@ textarea.fld{min-height:88px;resize:vertical}
 <p class="hint">יכולות שמסומנות ״חשוב״ שוקלות יותר בציון (LV) של התפקיד.</p>
 <span class="lbl">תכונות בולטות (עד 3)</span>
 <div class="chips" id="traits"></div>
+<div class="addt"><label class="lbl" for="newTrait">תכונה משלך</label><div class="addrow"><input class="fld" type="text" id="newTrait" maxlength="30" placeholder="למשל: תמיד עם קפה ביד"><button class="pbtn" type="button" id="addTrait">הוספה</button></div><div class="hint" id="traitMsg" role="status"></div></div>
 </div>
 
 <div class="pane" id="p_deal" hidden>
@@ -329,7 +334,7 @@ const C=()=>S.cards[S.role],R=()=>ROLES[S.role];
 const used=(r,st)=>ROLES[r].stats.reduce((a,s)=>a+(+st[s[0]]||MIN),0);
 const ovr=(r,st)=>{let w=0,t=0;ROLES[r].stats.forEach(s=>{w+=s[3];t+=s[3]*(+st[s[0]]||MIN);});return Math.round(t/w);};
 const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
-const fix=(r,c)=>{const b=blankCard(r);c=c||{};return{...b,...c,stats:{...b.stats,...(c.stats||{})},traits:[...(c.traits||[])],look:cleanLook(c.look)};};
+const fix=(r,c)=>{const b=blankCard(r);c=c||{};return{...b,...c,stats:{...b.stats,...(c.stats||{})},traits:(Array.isArray(c.traits)?c.traits:[]).filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,30)).slice(0,3),look:cleanLook(c.look)};};
 
 /* ---------- look categories ---------- */
 const CATS=[
@@ -376,7 +381,6 @@ $('rnd').addEventListener('click',()=>{
 /* ---------- skills + deal ---------- */
 $('roles').innerHTML=RK.map(r=>`<button class="pbtn" type="button" role="tab" data-r="${r}">${ROLES[r].name}</button>`).join('');
 $('arch').innerHTML=ARCH.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');
-$('traits').innerHTML=TRAITS.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
 
 function paint(){
  const r=R(),c=C();
@@ -393,7 +397,8 @@ function render(){
  const r=R(),c=C(),l=c.look;
  for(const s of r.stats){const v=c.stats[s[0]];$('o_'+s[0]).textContent=v;$('b_'+s[0]).style.width=v+'%';}
  const left=BUDGET-used(S.role,c.stats);$('left').textContent=left;
- for(const b of $('traits').children)b.setAttribute('aria-pressed',c.traits.includes(b.dataset.t));
+ const own=c.traits.filter(t=>!TRAITS.includes(t));
+ $('traits').innerHTML=TRAITS.concat(own).map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${c.traits.includes(t)}"${TRAITS.includes(t)?'':' class="own"'}>${esc(t)}</button>`).join('');
  $('archDesc').textContent=(ARCH.find(a=>a[0]===c.arch)||ARCH[0])[2];
  const a=ARCH.find(x=>x[0]===c.arch)||ARCH[0],p=PLATES[l.card]||PLATES.gold;
  $('nm').textContent=c.nick||a[1];$('nm').style.background=p[0];$('nm').style.color=p[1];
@@ -415,9 +420,18 @@ $('traits').addEventListener('click',e=>{
  const t=e.target.closest('button')?.dataset.t;if(!t)return;const c=C();
  if(c.traits.includes(t))c.traits=c.traits.filter(x=>x!==t);
  else if(c.traits.length<3)c.traits.push(t);
- else{$('status').textContent='אפשר לבחור עד 3 תכונות';return;}
- touch();render();
+ else{$('traitMsg').textContent='אפשר לבחור עד 3 תכונות. כדי להוסיף, צריך להוריד אחת';return;}
+ $('traitMsg').textContent='';touch();render();
 });
+function addTrait(){
+ const c=C(),t=$('newTrait').value.replace(/\s+/g,' ').trim().slice(0,30);
+ if(!t)return;
+ if(c.traits.includes(t)){$('traitMsg').textContent='התכונה הזאת כבר נבחרה';return;}
+ if(c.traits.length>=3){$('traitMsg').textContent='אפשר לבחור עד 3 תכונות. כדי להוסיף, צריך להוריד אחת';return;}
+ c.traits.push(t);$('newTrait').value='';$('traitMsg').textContent='';touch();render();
+}
+$('addTrait').addEventListener('click',addTrait);
+$('newTrait').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTrait();}});
 $('f').addEventListener('input',e=>{const id=e.target.id;if(['nick','resp','expect','give','red'].includes(id)){C()[id]=e.target.value;touch();render();}});
 $('arch').addEventListener('change',e=>{C().arch=e.target.value;touch();render();});
 $('reset').addEventListener('click',()=>{S.cards[S.role]=blankCard(S.role);$('status').textContent='';paint();});
