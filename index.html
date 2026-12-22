@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בונים את הדמויות במדור</title>
+<meta name="description" content="יוצר דמויות בסגנון סימס ופיפ״א לבניית ראש צוות, מנהל מוצר וראש מדור. מעצבים מראה, צבע עור, תסרוקת וצבע שיער, זקן, משקפיים, כומתה ומדים, מחלקים תקציב נקודות בין שש יכולות וכותבים חוזה של אחריות וציפיות. הכרטיסים נשמרים לגלריה משותפת עם ממוצע לכל תפקיד. כרטיס שחקן זהב על רקע מגרש ירוק כהה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script>
+// הגדרות החיבור ל-Supabase (פרויקט bonim-dmuyot)
+window.RZ_CONFIG = {
+  url: "https://mybjttubecmujkspcomk.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15Ymp0dHViZWNtdWprc3Bjb21rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5NTE5NTMsImV4cCI6MjExMzUyNzk1M30.1wbcEu6d9ltmY9Whh3Kj_DJltuVtYzSTq05SozY5Fg0"
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08281f;--bg2:#0d3a2c;--bg3:#124634;--line:#1f5a45;--ink:#eef6f1;--mut:#a9c7ba;--gold:#e9c46a;--acc:#ff6f59}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:repeating-linear-gradient(90deg,#0a3326 0 80px,#0c3a2c 80px 160px);border-bottom:2px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,4.6vw,48px);font-weight:900}
+header p{color:var(--mut);max-width:56ch;margin:8px 0 0}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.roles button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 18px;font-weight:800;font-size:17px;cursor:pointer}
+.roles button[aria-selected=true]{background:var(--gold);color:#2b1d05;border-color:var(--gold)}
+</style>
+<header class="band"><div class="wrap">
+<div><h1>בונים את הדמויות במדור</h1>
+<p>בונים את הדמות מאפס: איך היא נראית, מה היא יודעת לעשות ומה החוזה שלה. 450 נקודות יכולת, אז צריך לבחור מה הכי חשוב.</p></div>
+<div class="roles" role="tablist" id="roles"></div>
+</div></header>
+
+<style>
+.studio{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}}
+.stage{position:sticky;top:12px;display:grid;justify-items:center;gap:14px;padding:24px 12px;border-radius:20px;background:radial-gradient(ellipse at 50% 30%,#1b5a44 0%,#0b3125 70%)}
+@media(max-width:860px){.stage{position:static}}
+.stage .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.card{--w:330px;--c1:#fbe8a6;--c2:#e9c46a;--c3:#b8892a;--ct:#2b1d05;width:var(--w);aspect-ratio:.68;position:relative;padding:calc(var(--w)*.065) calc(var(--w)*.08) calc(var(--w)*.1);color:var(--ct);
+background:linear-gradient(160deg,var(--c1) 0%,var(--c2) 40%,var(--c3) 100%);clip-path:polygon(50% 0,88% 4%,100% 12%,100% 86%,50% 100%,0 86%,0 12%,12% 4%);display:flex;flex-direction:column;overflow:hidden}
+.card::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);transform:translateX(-60%);pointer-events:none}
+.stage .card::after{animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.card .ovr{font-size:calc(var(--w)*.16);font-weight:900;line-height:.9}
+.card .pos{font-size:calc(var(--w)*.048);font-weight:800;margin-top:4px}
+.card .av{position:absolute;top:calc(var(--w)*.11);left:0;right:0;margin:auto;width:70%;height:auto;display:block}
+.card .low{margin-top:auto;position:relative;z-index:1}
+.card .nm{font-weight:900;font-size:calc(var(--w)*.072);text-align:center;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .st{display:grid;grid-template-columns:1fr 1fr;column-gap:10%;row-gap:1px;margin-top:5px;font-size:calc(var(--w)*.048)}
+.card .st div{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.card .st b{font-weight:900;font-size:1.15em;min-width:1.4em}
+.card .tr{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:5px;font-size:calc(var(--w)*.036);font-weight:700;min-height:1.6em}
+.card .tr span{background:color-mix(in srgb,currentColor 14%,transparent);border-radius:99px;padding:0 7px}
+.who{color:var(--mut);font-size:14px;text-align:center}
+.sbtn{min-height:44px;border-radius:99px;border:1.5px solid #2c7a5d;background:#0a2c22;padding:6px 16px;font-weight:700;cursor:pointer}
+.sbtn:hover{background:#114032}
+</style>
+<section class="band"><div class="wrap studio">
+<div class="stage">
+<div class="card" id="preview"></div>
+<div class="tools">
+<button class="sbtn" type="button" id="rnd">מראה אקראי</button>
+<button class="sbtn" type="button" id="undo" disabled>ביטול</button>
+</div>
+<div class="who" id="previewNote">התחילו מהמראה, ואז עברו ליכולות ולחוזה</div>
+</div>
+
+<style>
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:20px;overflow-x:auto}
+.tabs button{min-height:48px;padding:8px 18px;border:0;background:none;font-weight:800;font-size:17px;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;flex:none}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.pane{display:grid;gap:22px}
+.pane[hidden]{display:none}
+.opt{display:grid;gap:8px}
+.opt>span{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);padding:6px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#2b1d05;border-color:var(--gold);font-weight:800}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold)}
+.sw label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);cursor:pointer}
+.sw input[type=color]{width:44px;height:44px;border:0;padding:0;background:none;cursor:pointer}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px}
+.hint{color:var(--mut);font-size:14px;font-weight:400}
+label.f{font-weight:700;display:block;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+textarea{min-height:92px;resize:vertical}
+.budget{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.budget strong{font-size:28px;font-weight:900;color:var(--gold)}
+.meter{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--gold);width:0}
+.stat{display:grid;grid-template-columns:8em minmax(0,1fr) 2.6em;gap:12px;align-items:center}
+.stat output{font-weight:900;font-size:20px;text-align:center}
+.stat small{display:block;color:var(--mut);font-weight:400;font-size:13px;line-height:1.3}
+.stat .key{color:var(--gold);font-size:13px;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px;padding-top:20px;border-top:2px solid var(--line)}
+.btn{min-height:48px;border-radius:12px;border:0;padding:10px 22px;font-weight:800;cursor:pointer;background:var(--gold);color:#2b1d05;font-size:17px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+#status{color:var(--mut)}
+</style>
+<form id="f" autocomplete="off">
+<div class="tabs" role="tablist" id="tabs">
+<button type="button" role="tab" data-p="look" aria-selected="true">מראה</button>
+<button type="button" role="tab" data-p="skills" aria-selected="false">יכולות</button>
+<button type="button" role="tab" data-p="deal" aria-selected="false">חוזה</button>
+</div>
+
+<div class="pane" id="p_look"></div>
+
+<div class="pane" id="p_skills" hidden>
+<div class="grid2">
+<div><label class="f" for="nick">כינוי לכרטיס</label><input type="text" id="nick" maxlength="24"></div>
+<div><label class="f" for="arch">סגנון משחק</label><select id="arch"></select><div class="hint" id="archDesc"></div></div>
+</div>
+<div class="budget"><span>נקודות שנותרו לחלוקה</span><strong id="left">0</strong></div>
+<div class="meter"><i id="meter"></i></div>
+<div id="stats"></div>
+<div class="hint">יכולות שמסומנות ״ליבה״ שוקלות יותר בציון הכללי של התפקיד.</div>
+<div class="opt"><span>תכונות מיוחדות <span class="hint">עד 3</span></span><div class="chips" id="traits"></div></div>
+</div>
+
+<div class="pane" id="p_deal" hidden>
+<div><label class="f" for="resp">על מה הוא אחראי</label><textarea id="resp" placeholder="שורה לכל אחריות"></textarea></div>
+<div><label class="f" for="expect" id="l_expect"></label><textarea id="expect" placeholder="שורה לכל ציפייה"></textarea></div>
+<div><label class="f" for="give" id="l_give"></label><textarea id="give" placeholder="שורה לכל התחייבות"></textarea></div>
+<div><label class="f" for="red">קו אדום אחד</label><input type="text" id="red" maxlength="120" placeholder="הדבר שהדמות הזאת לעולם לא עושה"></div>
+</div>
+
+<div class="actions">
+<div style="flex:1 1 220px"><label class="f" for="pname">השם שלך (יופיע בגלריה)</label><input type="text" id="pname" maxlength="40" placeholder="שם ושם משפחה"></div>
+<button class="btn" type="submit" id="save">שמירה לגלריה</button>
+<button class="btn ghost" type="button" id="reset">איפוס הכרטיס</button>
+<span id="status" role="status"></span>
+</div>
+<p class="hint" style="margin-top:12px">אתר פתוח: אין להזין מידע מסווג או פנימי.</p>
+</form>
+</div></section>
+
+<style>
+.gal{background:var(--bg2);border-top:2px solid var(--line)}
+.gal h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+.galtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:820px){.galtop{grid-template-columns:minmax(0,1fr)}}
+.avg h3,.pop h3{font-size:20px;font-weight:800;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 2.4em;gap:10px;align-items:center;margin-bottom:8px}
+.bar span{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar span i{display:block;height:100%;background:var(--gold)}
+.bar b{font-weight:900;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 16px;margin-top:32px;justify-items:center}
+.cards figure{margin:0;display:grid;justify-items:center;gap:8px;width:100%}
+.cards .card{--w:210px}
+.cards figcaption{font-size:14px;color:var(--mut);text-align:center}
+.cards details{width:100%;font-size:14px;background:var(--bg);border-radius:10px;padding:6px 10px}
+.cards summary{cursor:pointer;font-weight:700;min-height:32px}
+.cards details p{margin:6px 0;white-space:pre-line}
+.empty{color:var(--mut);margin-top:24px}
+</style>
+<section class="band gal"><div class="wrap">
+<h2 id="galTitle">הגלריה</h2>
+<div class="galtop">
+<div class="avg"><h3 id="avgTitle">הממוצע של המדור</h3><div id="avg"></div></div>
+<div class="pop"><h3>התכונות המיוחדות שנבחרו הכי הרבה</h3><div id="pop"></div></div>
+</div>
+<div class="cards" id="cards"></div>
+<p class="empty" id="empty">עוד אין כרטיסים לתפקיד הזה. הכרטיס הראשון שיישמר יופיע כאן.</p>
+</div></section>
+
+<script>
+{
+const BUDGET=450,MIN=40,MAX=99;
+const ROLES={
+ rashatz:{name:'ר״צ',full:'ראש צוות',ph:'למשל: הקפטן של הרוק״ק',
+  stats:[['tech','מקצוע','שליטה טכנית בתחום',1.5],['lead','הובלה','בונה ומפתח אנשים',2],['dec','החלטה','עצמאות והכרעה תחת לחץ',1.5],['talk','שיח','תקשורת, שקיפות ומשוב',1],['field','שטח','חיבור לשדה הקרב ולמשתמש',1],['inno','חדשנות','AI, למידה וכלים חדשים',1]],
+  exp:'מה הוא מצפה מהחיילים שלו',give:'מה החיילים יכולים לצפות ממנו'},
+ pm:{name:'מנהל מוצר',full:'מנהל מוצר',ph:'למשל: הקול של הלוחם',
+  stats:[['user','משתמש','מבין את הלוחם והצורך המבצעי',2],['prio','תעדוף','יודע לומר לא ולבנות מפת דרכים',1.5],['tech','טכני','מבין מה הפיתוח באמת דורש',1],['talk','שיח','מתווך בין שטח, צוות והנהלה',1.5],['ship','ביצוע','מביא לשטח וסוגר מעגלים',1],['data','נתונים','מחליט לפי מדדים ומשוב',1]],
+  exp:'מה הוא מצפה מהצוות והמפתחים',give:'מה הצוות יכול לצפות ממנו'},
+ ramad:{name:'רמ״ד',full:'ראש מדור',ph:'למשל: המאמן הראשי',
+  stats:[['vis','חזון','רואה לאן שדה הקרב הולך',2],['lead','הובלה','מוביל מפקדים ובונה תרבות',1.5],['dec','החלטה','מכריע ולוקח אחריות',1.5],['sys','מערכת','עובד מול ממונים, לקוחות ושותפים',1],['ppl','אנשים','מגדל ראשי צוותים ומחליפים',1],['inno','חדשנות','מניע למידה ו-AI במדור',1]],
+  exp:'מה הוא מצפה מראשי הצוותים ומהמדור',give:'מה המדור יכול לצפות ממנו'}
+};
+const RK=Object.keys(ROLES);
+const ARCH=[['coach','המאמן','מאמ','מפתח את האנשים שלו, מגדל מחליפים ונותן להם לטעות'],['capt','הקפטן','קפט','מוביל מהחזית, ראשון בעבודה הקשה ובשטח'],['arch','הארכיטקט','ארכ','המומחה שכולם באים אליו עם הבעיה הקשה'],['link','המחבר','מחב','מחבר בין הצוות, הלקוחות בשטח וההנהלה']];
+const TRAITS=['מאציל סמכויות','נותן את ה״למה״','חוגג הצלחות קטנות','מגן על הצוות','בונה מחליף','מוביל מהחזית','לומד מהר','מחובר לשטח','מחליט תחת לחץ','אומר את האמת','סוגר מעגלים','מוביל ב-AI','יודע לומר לא','חושב משתמש'];
+
+/* ---------- appearance options ---------- */
+const SKIN=['#f6d5b8','#ecbf98','#d9a273','#b97f50','#8d5a35','#5f3b22'];
+const HAIRC=['#1c1714','#3b2618','#6b4226','#c89a45','#e3c77a','#a8492a','#8c8c8c','#ece9e2','#2f6fd6','#d94f93','#2e9a63'];
+const EYEC=['#4a2d1a','#2b6aa8','#3e7d4a','#8a6a2e','#4b4b55'];
+const OUTC=['#4b5320','#2d3b2a','#1d2b44','#2a2a2e','#7a1f2b','#e8e4da','#3e5f8a'];
+const HATC=['#6b2b2b','#1f4d2e','#2b3a6b','#1d1d1d','#8a6a2e','#4b5320'];
+const L={
+ face:[['oval','אובלי'],['round','עגול'],['square','מרובע']],
+ hair:[['short','קצר'],['buzz','קצוץ'],['fade','פייד'],['curly','מתולתל'],['long','ארוך'],['bun','קוקו גבוה'],['ponytail','קוקו'],['mohawk','מוהוק'],['bald','קרחת']],
+ beard:[['none','בלי'],['stubble','זיפים'],['full','זקן מלא'],['goatee','זקנקן'],['mustache','שפם']],
+ brows:[['soft','רכות'],['thick','עבות'],['angry','נחושות']],
+ expr:[['smile','חיוך'],['grin','צחוק'],['serious','רציני'],['smirk','חצי חיוך']],
+ glasses:[['none','בלי'],['round','עגולות'],['square','מרובעות'],['shades','שמש']],
+ hat:[['none','בלי'],['beret','כומתה'],['cap','כובע מצחייה'],['helmet','קסדה'],['kippah','כיפה'],['beanie','כובע גרב']],
+ outfit:[['uniform','מדים'],['fleece','פליז'],['hoodie','קפוצ׳ון'],['polo','פולו'],['shirt','חולצה מכופתרת']],
+ card:[['gold','זהב'],['icon','אייקון'],['night','לילה'],['silver','כסף'],['future','כוכב עולה']]
+};
+const CARDS={gold:['#fbe8a6','#e9c46a','#b8892a','#2b1d05'],icon:['#ffffff','#efe7d3','#c9b37a','#2b2310'],night:['#24406e','#13254a','#070f24','#f3d68a'],silver:['#f4f6f8','#cfd6dd','#8c99a6','#1b2530'],future:['#7ff0d1','#1fb28f','#0b5a4c','#06201a']};
+const LOOK0={skin:SKIN[1],face:'oval',hair:'short',hairC:HAIRC[1],eyes:EYEC[0],brows:'soft',beard:'none',expr:'smile',glasses:'none',hat:'none',hatC:HATC[0],outfit:'uniform',outC:OUTC[0],headset:false,patch:true,card:'gold'};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:d;
+const pick=(v,list,d)=>list.some(x=>x[0]===v)?v:d;
+function cleanLook(l){l=l||{};return{skin:hex(l.skin,LOOK0.skin),face:pick(l.face,L.face,'oval'),hair:pick(l.hair,L.hair,'short'),hairC:hex(l.hairC,LOOK0.hairC),eyes:hex(l.eyes,LOOK0.eyes),brows:pick(l.brows,L.brows,'soft'),beard:pick(l.beard,L.beard,'none'),expr:pick(l.expr,L.expr,'smile'),glasses:pick(l.glasses,L.glasses,'none'),hat:pick(l.hat,L.hat,'none'),hatC:hex(l.hatC,LOOK0.hatC),outfit:pick(l.outfit,L.outfit,'uniform'),outC:hex(l.outC,LOOK0.outC),headset:!!l.headset,patch:l.patch!==false,card:pick(l.card,L.card,'gold')};}
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);}
+
+/* ---------- avatar SVG ---------- */
+function avatar(l){
+ const s=l.skin,sd=shade(s,-.18),h=l.hairC,hd=shade(h,-.25),o=l.outC,od=shade(o,-.25),ol=shade(o,.18);
+ const face={oval:'<ellipse cx="100" cy="96" rx="41" ry="50"/>',round:'<ellipse cx="100" cy="98" rx="46" ry="47"/>',square:'<path d="M58 70c0-22 18-34 42-34s42 12 42 34v38c0 24-20 40-42 40s-42-16-42-40z"/>'}[l.face];
+ const back={long:`<path d="M54 92C50 50 76 36 100 36s52 14 46 56l6 70c-10 10-24 8-28 0l-2-62H76l-2 62c-4 8-18 10-28 0z" fill="${h}"/>`,ponytail:`<path d="M138 72c22 4 30 30 22 58-4 14-14 20-20 16 8-18 8-40-6-54z" fill="${hd}"/>`}[l.hair]||'';
+ const top={
+  short:`<path d="M57 94C54 54 78 38 100 38c24 0 48 14 43 56-4-18-14-28-30-30-12 8-36 8-48 2-6 8-7 18-8 28z" fill="${h}"/>`,
+  buzz:`<path d="M60 86C60 56 80 44 100 44s40 12 40 42c-8-16-20-24-40-24s-32 8-40 24z" fill="${h}" opacity=".8"/>`,
+  fade:`<path d="M62 78C64 50 82 38 100 38s38 10 38 40c-6-10-20-16-38-16s-30 6-38 16z" fill="${h}"/><path d="M58 92c0-8 2-12 4-14 8-10 20-14 38-14s30 4 38 14c2 2 4 6 4 14-6-12-20-16-42-16s-36 4-42 16z" fill="${h}" opacity=".35"/>`,
+  curly:[[62,82,12],[68,64,14],[84,50,15],[102,45,15],[120,50,15],[134,62,14],[140,80,12],[94,58,12],[112,58,12]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${h}"/>`).join(''),
+  long:`<path d="M57 96C54 54 78 38 100 38c24 0 48 14 43 58-6-20-18-32-34-34-6 10-30 14-44 10-4 6-7 14-8 24z" fill="${h}"/>`,
+  bun:`<circle cx="100" cy="34" r="15" fill="${h}"/><path d="M58 90C56 56 78 42 100 42s44 14 42 48c-8-18-22-26-42-26S66 72 58 90z" fill="${h}"/>`,
+  ponytail:`<path d="M58 92C56 56 78 40 100 40s44 14 42 52c-8-20-22-28-42-28S66 74 58 92z" fill="${h}"/>`,
+  mohawk:`<path d="M90 70c0-20 4-36 10-40 6 4 10 20 10 40z" fill="${h}"/><path d="M62 84c4-18 20-26 38-26s34 8 38 26c-10-10-24-14-38-14s-28 4-38 14z" fill="${h}" opacity=".3"/>`,
+  bald:`<path d="M74 60c8-8 18-11 26-11" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round" fill="none"/>`
+ }[l.hair];
+ const brows={soft:'M76 80q9-5 18 0M106 80q9-5 18 0',thick:'M74 80q10-7 21-1M105 79q11-6 21 1',angry:'M76 76l18 6M124 76l-18 6'}[l.brows];
+ const bw=l.brows==='thick'?5:3.4;
+ const mouth={smile:`<path d="M87 122q13 11 26 0" stroke="#5a2a20" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,grin:`<path d="M85 119q15 0 30 0q-2 15-15 15t-15-15z" fill="#5a2a20"/><path d="M88 120h24v4H88z" fill="#fff"/>`,serious:`<path d="M90 124h20" stroke="#5a2a20" stroke-width="3.4" stroke-linecap="round"/>`,smirk:`<path d="M88 125q14 4 25-6" stroke="#5a2a20" stroke-width="3.4" fill="none" stroke-linecap="round"/>`}[l.expr];
+ const beard={none:'',stubble:`<path d="M60 104c2 32 20 46 40 46s38-14 40-46c-6 16-20 24-40 24s-34-8-40-24z" fill="${h}" opacity=".3"/>`,full:`<path d="M58 100c0 38 20 54 42 54s42-16 42-54c-4 14-16 20-24 20-4-6-10-8-18-8s-14 2-18 8c-8 0-20-6-24-20z" fill="${h}"/>`,goatee:`<path d="M88 128c2 14 6 20 12 20s10-6 12-20c-4 4-8 5-12 5s-8-1-12-5z" fill="${h}"/><path d="M86 116q14-6 28 0" stroke="${h}" stroke-width="5" fill="none" stroke-linecap="round"/>`,mustache:`<path d="M84 117q16-10 32 0q-8 2-16-2q-8 4-16 2z" fill="${h}"/>`}[l.beard];
+ const glasses={none:'',round:`<g fill="none" stroke="#222" stroke-width="3"><circle cx="85" cy="95" r="11"/><circle cx="115" cy="95" r="11"/><path d="M96 95h8M74 93l-14-3M126 93l14-3"/></g>`,square:`<g fill="none" stroke="#222" stroke-width="3"><rect x="72" y="86" width="25" height="18" rx="3"/><rect x="103" y="86" width="25" height="18" rx="3"/><path d="M97 94h6M72 92l-12-2M128 92l12-2"/></g>`,shades:`<g><path d="M70 88h28v8c0 8-6 12-14 12s-14-4-14-12zM102 88h28v8c0 8-6 12-14 12s-14-4-14-12z" fill="#15181c"/><path d="M98 91h4M70 90l-10-2M130 90l10-2" stroke="#15181c" stroke-width="3"/><path d="M76 92l6 0" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>`}[l.glasses];
+ const hc=l.hatC,hcd=shade(hc,-.25);
+ const hat={none:'',beret:`<path d="M56 70c4-22 30-34 56-30 20 3 32 14 30 26-20-6-60-6-86 4z" fill="${hc}"/><path d="M56 70c26-10 66-10 86-4l-2 8c-22-6-60-6-84 4z" fill="${hcd}"/><circle cx="78" cy="64" r="5" fill="#d9b36a"/>`,cap:`<path d="M58 78c0-26 18-40 42-40s42 14 42 40z" fill="${hc}"/><path d="M58 78h84c0 0 4 2 0 4H58c-14 0-22 4-26 2 2-4 12-6 26-6z" fill="${hcd}"/><circle cx="100" cy="40" r="3" fill="${hcd}"/>`,helmet:`<path d="M52 84c0-32 20-50 48-50s48 18 48 50z" fill="#55603a"/><path d="M48 84h104v8H48z" fill="#434c2c"/><path d="M60 92c0 22 6 34 12 42M140 92c0 22-6 34-12 42" stroke="#2a2f1c" stroke-width="3" fill="none"/><path d="M66 60q34-18 68 0" stroke="#434c2c" stroke-width="4" fill="none"/>`,kippah:`<path d="M80 48q20-12 40 0q-20-4-40 0z" fill="${hc}"/><ellipse cx="100" cy="46" rx="20" ry="7" fill="${hc}"/>`,beanie:`<path d="M58 80c0-30 18-44 42-44s42 14 42 44z" fill="${hc}"/><path d="M56 74h88v12H56z" fill="${hcd}"/><circle cx="100" cy="34" r="7" fill="${hcd}"/>`}[l.hat];
+ const hideTop=['helmet','beanie','cap'].includes(l.hat);
+ const outfit={
+  uniform:`<path d="M20 222c0-46 34-66 80-66s80 20 80 66z" fill="${o}"/><path d="M78 156l22 26 22-26 14 6-14 22-22-8-22 8-14-22z" fill="${od}"/><rect x="44" y="188" width="30" height="20" rx="3" fill="${od}"/><rect x="126" y="188" width="30" height="20" rx="3" fill="${od}"/>`,
+  fleece:`<path d="M20 222c0-46 34-66 80-66s80 20 80 66z" fill="${o}"/><path d="M80 156q20 14 40 0l4 12q-24 14-48 0z" fill="${od}"/><path d="M100 168v54" stroke="${od}" stroke-width="3"/>`,
+  hoodie:`<path d="M20 222c0-46 34-66 80-66s80 20 80 66z" fill="${o}"/><path d="M66 162q34 34 68 0q8 8 4 14q-38 22-76 0q-4-6 4-14z" fill="${od}"/><path d="M92 182v24M108 182v24" stroke="${ol}" stroke-width="3" stroke-linecap="round"/>`,
+  polo:`<path d="M20 222c0-46 34-66 80-66s80 20 80 66z" fill="${o}"/><path d="M82 156l18 18 18-18 10 4-12 16-16-4-16 4-12-16z" fill="${ol}"/><path d="M100 174v20" stroke="${od}" stroke-width="2"/><circle cx="100" cy="182" r="2" fill="${od}"/>`,
+  shirt:`<path d="M20 222c0-46 34-66 80-66s80 20 80 66z" fill="${o}"/><path d="M80 154l20 22 20-22 6 6-14 20-12-6-12 6-14-20z" fill="${ol}"/><path d="M100 176v46" stroke="${od}" stroke-width="2"/><circle cx="100" cy="190" r="2" fill="${od}"/><circle cx="100" cy="206" r="2" fill="${od}"/>`
+ }[l.outfit];
+ const patch=l.patch?`<g transform="translate(134 186)"><rect x="-13" y="-11" width="26" height="22" rx="4" fill="${shade(o,-.4)}" stroke="#d9b36a" stroke-width="1.5"/><path d="M-7 4l7-10 7 10z" fill="#d9b36a"/></g>`:'';
+ const headset=l.headset?`<path d="M54 98c-2-40 20-60 46-60s48 20 46 60" stroke="#1d1f22" stroke-width="6" fill="none"/><rect x="46" y="88" width="14" height="22" rx="6" fill="#1d1f22"/><rect x="140" y="88" width="14" height="22" rx="6" fill="#1d1f22"/><path d="M53 108c0 14 10 20 30 18" stroke="#1d1f22" stroke-width="3.5" fill="none"/><circle cx="85" cy="126" r="4" fill="#1d1f22"/>`:'';
+ return `<svg class="av" viewBox="0 0 200 222" aria-hidden="true">
+ <ellipse cx="100" cy="214" rx="70" ry="8" fill="#000" opacity=".12"/>
+ ${back}
+ <rect x="84" y="128" width="32" height="38" rx="10" fill="${sd}"/>
+ ${outfit}${patch}
+ <g fill="${s}"><circle cx="58" cy="100" r="9"/><circle cx="142" cy="100" r="9"/>${face}</g>
+ <path d="M62 112q38 30 76 0" stroke="${sd}" stroke-width="0" fill="none"/>
+ <g fill="#fff"><ellipse cx="85" cy="96" rx="7.5" ry="6"/><ellipse cx="115" cy="96" rx="7.5" ry="6"/></g>
+ <g fill="${l.eyes}"><circle cx="86" cy="96" r="4.2"/><circle cx="116" cy="96" r="4.2"/></g>
+ <g fill="#111"><circle cx="86.5" cy="96" r="1.9"/><circle cx="116.5" cy="96" r="1.9"/></g>
+ <path d="${brows}" stroke="${hd}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>
+ <path d="M100 100q-5 10 0 13q3 1 6-1" stroke="${sd}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ ${l.expr!=='serious'?`<g fill="#e07a6a" opacity=".22"><circle cx="74" cy="112" r="7"/><circle cx="126" cy="112" r="7"/></g>`:''}
+ ${beard}${mouth}
+ ${hideTop?'':top}${glasses}${hat}${headset}
+ </svg>`;
+}
+
+/* ---------- card ---------- */
+const blankCard=r=>({nick:'',arch:'coach',stats:Object.fromEntries(ROLES[r].stats.map(s=>[s[0],75])),traits:[],resp:'',expect:'',give:'',red:'',look:{...LOOK0},touched:false});
+let tok=null;
+let S={role:'rashatz',tab:'look',cards:Object.fromEntries(RK.map(r=>[r,blankCard(r)]))},db=null,user=null,me=null,all=[],hist=[];
+const C=()=>S.cards[S.role];
+const R=()=>ROLES[S.role];
+const used=(r,st)=>ROLES[r].stats.reduce((a,s)=>a+(+st[s[0]]||MIN),0);
+const ovr=(r,st)=>{const ss=ROLES[r].stats;let w=0,t=0;ss.forEach(s=>{w+=s[3];t+=s[3]*(+st[s[0]]||MIN);});return Math.round(t/w);};
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const fix=(r,c)=>{const b=blankCard(r);c=c||{};return{...b,...c,stats:{...b.stats,...(c.stats||{})},traits:[...(c.traits||[])],look:cleanLook(c.look)};};
+
+function cardHTML(r,c){
+ const a=ARCH.find(x=>x[0]===c.arch)||ARCH[0],cs=CARDS[c.look.card]||CARDS.gold;
+ return `<div class="top"><div><div class="ovr">${ovr(r,c.stats)}</div><div class="pos">${esc(a[2])}</div></div><div class="pos">${ROLES[r].name}</div></div>${avatar(c.look)}
+ <div class="low"><div class="nm">${esc(c.nick||a[1])}</div>
+ <div class="st">${ROLES[r].stats.map(s=>`<div><b>${+c.stats[s[0]]||MIN}</b>${s[1]}</div>`).join('')}</div>
+ <div class="tr">${(c.traits||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`;
+}
+function styleCard(el,look){const cs=CARDS[look.card]||CARDS.gold;['--c1','--c2','--c3','--ct'].forEach((k,i)=>el.style.setProperty(k,cs[i]));}
+
+/* ---------- look editor ---------- */
+const LOOKUI=[
+ ['sw','skin','צבע עור',SKIN],
+ ['ch','face','צורת פנים',L.face],
+ ['ch','hair','תסרוקת',L.hair],
+ ['sw','hairC','צבע שיער וזקן',HAIRC,true],
+ ['ch','beard','זקן',L.beard],
+ ['ch','brows','גבות',L.brows],
+ ['sw','eyes','צבע עיניים',EYEC],
+ ['ch','expr','הבעה',L.expr],
+ ['ch','glasses','משקפיים',L.glasses],
+ ['ch','hat','כיסוי ראש',L.hat],
+ ['sw','hatC','צבע כיסוי ראש',HATC,true],
+ ['ch','outfit','לבוש',L.outfit],
+ ['sw','outC','צבע לבוש',OUTC,true],
+ ['tg','headset','אוזניות קשר'],
+ ['tg','patch','פאץ׳ המדור'],
+ ['ch','card','עיצוב הכרטיס',L.card]
+];
+$('p_look').innerHTML='<div class="grid2">'+LOOKUI.map(([k,key,lab,list,custom])=>{
+ if(k==='sw')return `<div class="opt"><span>${lab}</span><div class="sw" data-k="${key}">${list.map(c=>`<button type="button" data-v="${c}" style="background:${c}" aria-label="${lab} ${c}"></button>`).join('')}${custom?`<label>אחר <input type="color" id="cc_${key}" data-k="${key}"></label>`:''}</div></div>`;
+ if(k==='ch')return `<div class="opt"><span>${lab}</span><div class="chips" data-k="${key}">${list.map(o=>`<button type="button" data-v="${o[0]}">${o[1]}</button>`).join('')}</div></div>`;
+ return `<div class="opt"><span>${lab}</span><div class="chips" data-k="${key}"><button type="button" data-v="1">כן</button><button type="button" data-v="0">לא</button></div></div>`;
+}).join('')+'</div>';
+
+function pushHist(){hist.push(JSON.stringify(C().look));if(hist.length>40)hist.shift();$('undo').disabled=false;}
+$('p_look').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-v]');if(!b)return;
+ const k=b.parentElement.dataset.k,v=b.dataset.v;pushHist();
+ const lk=C().look;
+ lk[k]=(k==='headset'||k==='patch')?v==='1':v;
+ if(k==='hat'&&v==='helmet'&&lk.hair==='mohawk')lk.hair='short';
+ C().touched=true;render();
+});
+$('p_look').addEventListener('input',e=>{
+ if(e.target.type!=='color')return;const k=e.target.dataset.k;
+ if(!e.target._h){pushHist();e.target._h=1;}
+ C().look[k]=hex(e.target.value,C().look[k]);C().touched=true;render();
+});
+$('p_look').addEventListener('change',e=>{if(e.target.type==='color')e.target._h=0;});
+$('undo').addEventListener('click',()=>{const p=hist.pop();if(p){C().look=cleanLook(JSON.parse(p));render();}$('undo').disabled=!hist.length;});
+const any=a=>a[Math.floor(Math.random()*a.length)];
+$('rnd').addEventListener('click',()=>{
+ pushHist();const l=C().look;
+ Object.assign(l,{skin:any(SKIN),face:any(L.face)[0],hair:any(L.hair)[0],hairC:any(HAIRC.slice(0,8)),eyes:any(EYEC),brows:any(L.brows)[0],beard:any(L.beard)[0],expr:any(L.expr)[0],glasses:any([...L.glasses,['none'],['none']])[0],hat:any([...L.hat,['none'],['none']])[0],hatC:any(HATC),outfit:any(L.outfit)[0],outC:any(OUTC),headset:Math.random()<.3});
+ C().touched=true;render();
+});
+
+/* ---------- static parts ---------- */
+$('roles').innerHTML=RK.map(r=>`<button type="button" role="tab" data-r="${r}">${ROLES[r].name}</button>`).join('');
+$('arch').innerHTML=ARCH.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');
+$('traits').innerHTML=TRAITS.map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('');
+
+function paint(){
+ const r=R(),c=C();
+ for(const b of $('roles').children)b.setAttribute('aria-selected',b.dataset.r===S.role);
+ for(const b of $('tabs').children){const on=b.dataset.p===S.tab;b.setAttribute('aria-selected',on);$('p_'+b.dataset.p).hidden=!on;}
+ $('l_expect').textContent=r.exp;$('l_give').textContent=r.give;$('nick').placeholder=r.ph;
+ $('stats').innerHTML=r.stats.map(s=>`<div class="stat"><label for="s_${s[0]}">${s[1]}${s[3]>1?' <span class="key">ליבה</span>':''}<small>${s[2]}</small></label><input type="range" id="s_${s[0]}" min="${MIN}" max="${MAX}" data-k="${s[0]}"><output id="o_${s[0]}"></output></div>`).join('');
+ $('nick').value=c.nick;$('arch').value=c.arch;
+ for(const k of['resp','expect','give','red'])$(k).value=c[k];
+ hist=[];$('undo').disabled=true;
+ render();gallery();
+}
+function render(){
+ const r=R(),c=C(),l=c.look;
+ for(const s of r.stats){$('s_'+s[0]).value=c.stats[s[0]];$('o_'+s[0]).textContent=c.stats[s[0]];}
+ $('left').textContent=BUDGET-used(S.role,c.stats);
+ $('meter').style.width=Math.min(100,used(S.role,c.stats)/BUDGET*100)+'%';
+ for(const b of $('traits').children)b.setAttribute('aria-pressed',c.traits.includes(b.dataset.t));
+ for(const g of $('p_look').querySelectorAll('[data-k]')){
+  const k=g.dataset.k;if(g.tagName==='INPUT'){g.value=l[k];continue;}
+  for(const b of g.querySelectorAll('button[data-v]')){const v=b.dataset.v;b.setAttribute('aria-pressed',(k==='headset'||k==='patch')?String(l[k]===(v==='1')):String(l[k]===v));}
+ }
+ $('archDesc').textContent=(ARCH.find(a=>a[0]===c.arch)||ARCH[0])[3];
+ const p=$('preview');p.innerHTML=cardHTML(S.role,c);styleCard(p,l);
+ persist();
+}
+const touch=()=>{C().touched=true;};
+
+$('roles').addEventListener('click',e=>{const r=e.target.closest('button')?.dataset.r;if(!r)return;S.role=r;$('status').textContent='';paint();});
+$('tabs').addEventListener('click',e=>{const p=e.target.closest('button')?.dataset.p;if(!p)return;S.tab=p;for(const b of $('tabs').children){const on=b.dataset.p===p;b.setAttribute('aria-selected',on);$('p_'+b.dataset.p).hidden=!on;}persist();});
+$('stats').addEventListener('input',e=>{
+ const k=e.target.dataset.k;if(!k)return;const c=C();
+ const others=used(S.role,c.stats)-c.stats[k];
+ c.stats[k]=Math.max(MIN,Math.min(+e.target.value,BUDGET-others));touch();render();
+});
+$('traits').addEventListener('click',e=>{
+ const t=e.target.closest('button')?.dataset.t;if(!t)return;const c=C();
+ if(c.traits.includes(t))c.traits=c.traits.filter(x=>x!==t);
+ else if(c.traits.length<3)c.traits.push(t);
+ else{$('status').textContent='אפשר לבחור עד 3 תכונות מיוחדות';return;}
+ touch();render();
+});
+$('f').addEventListener('input',e=>{
+ const id=e.target.id;if(['nick','arch','resp','expect','give','red'].includes(id)){C()[id]=e.target.value;touch();render();}
+});
+$('arch').addEventListener('change',e=>{C().arch=e.target.value;touch();render();});
+$('reset').addEventListener('click',()=>{S.cards[S.role]=blankCard(S.role);$('status').textContent='';paint();});
+
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('pname').value.trim();
+ if(!name){$('status').textContent='כתבו את השם שלכם לפני השמירה';$('pname').focus();return;}
+ if(!db){$('status').textContent='השמירה לגלריה לא מוגדרת עדיין. הכרטיס נשמר רק בדפדפן הזה.';return;}
+ C().touched=true;$('save').disabled=true;$('status').textContent='שומר…';
+ try{
+  const roles=Object.fromEntries(RK.filter(r=>S.cards[r].touched).map(r=>{const c={...S.cards[r]};delete c.touched;return[r,c];}));
+  const {error}=await db.rpc('upsert_card',{p_id:me,p_token:tok,p_name:name,p_roles:roles});
+  if(error)throw error;
+  $('status').textContent=`נשמר כרטיס ${R().name}. אפשר לעבור לתפקיד הבא.`;
+  loadAll();
+ }catch(err){$('status').textContent='לא הצלחתי לשמור. נסו שוב בעוד רגע.';}
+ $('save').disabled=false;
+});
+$('pname').addEventListener('input',()=>{try{localStorage.setItem('rz_name',$('pname').value);}catch(e){}});
+
+/* ---------- gallery ---------- */
+async function gallery(){
+ const r=S.role,rd=ROLES[r];
+ const list=all.map(d=>d&&d.roles&&d.roles[r]?{...fix(r,d.roles[r]),who:d.name}:null).filter(Boolean);
+ $('empty').hidden=list.length>0;
+ $('galTitle').textContent=`גלריית ה${rd.name}${list.length?` (${list.length})`:''}`;
+ $('avgTitle').textContent=`ה${rd.name} הממוצע של המדור`;
+ $('avg').innerHTML=rd.stats.map(s=>{
+  const v=list.length?Math.round(list.reduce((a,c)=>a+(+c.stats[s[0]]||0),0)/list.length):0;
+  return `<div class="bar"><div>${s[1]}</div><span><i style="width:${v}%"></i></span><b>${v||'–'}</b></div>`;
+ }).join('');
+ const cnt={};list.forEach(c=>c.traits.forEach(t=>cnt[t]=(cnt[t]||0)+1));
+ const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top[0]?.[1]||1;
+ $('pop').innerHTML=top.length?top.map(([t,n])=>`<div class="bar"><div>${esc(t)}</div><span><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join(''):'<p class="hint">יופיע אחרי שיישמרו כרטיסים.</p>';
+ if(S.role!==r)return;
+ $('cards').innerHTML=list.map((c,i)=>`<figure><div class="card" data-i="${i}">${cardHTML(r,c)}</div><figcaption>${esc(c.who||'משתתף')}</figcaption>
+ <details><summary>החוזה</summary>
+ ${[['אחריות',c.resp],[rd.exp,c.expect],[rd.give,c.give],['קו אדום',c.red]].filter(x=>lines(x[1]).length).map(x=>`<p><b>${esc(x[0])}:</b>\n${esc(lines(x[1]).join('\n'))}</p>`).join('')||'<p>לא מולא</p>'}
+ </details></figure>`).join('');
+ $('cards').querySelectorAll('.card').forEach(el=>styleCard(el,list[+el.dataset.i].look));
+}
+
+function start(d){
+ if(d&&d.cards){S={role:RK.includes(d.role)?d.role:'rashatz',tab:['look','skills','deal'].includes(d.tab)?d.tab:'look',cards:Object.fromEntries(RK.map(r=>[r,{...fix(r,d.cards[r]),touched:!!(d.cards[r]&&d.cards[r].touched)}]))};}
+ paint();
+}
+const DRAFT='rz_draft_v1';
+let saveT=0;
+function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(DRAFT,JSON.stringify(S));}catch(e){}},300);}
+let draft={};try{draft=JSON.parse(localStorage.getItem(DRAFT)||'{}');}catch(e){}
+start(draft);
+try{$('pname').value=localStorage.getItem('rz_name')||'';}catch(e){}
+function uuid(){return crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));}
+try{me=localStorage.getItem('rz_id');tok=localStorage.getItem('rz_tok');if(!me||!tok){me=uuid();tok=uuid();localStorage.setItem('rz_id',me);localStorage.setItem('rz_tok',tok);}}catch(e){me=uuid();tok=uuid();}
+async function loadAll(){
+ if(!db)return;
+ const {data,error}=await db.from('cards_public').select('id,name,roles,updated_at').order('updated_at',{ascending:true});
+ if(!error&&data){all=data;gallery();}
+}
+(async()=>{
+ const cfg=window.RZ_CONFIG||{};
+ if(!window.supabase||!cfg.url||!cfg.anonKey||cfg.url.includes('YOUR-')){$('previewNote').textContent='מצב מקומי: הגלריה המשותפת עוד לא הוגדרה';return;}
+ db=window.supabase.createClient(cfg.url,cfg.anonKey);
+ if(!draft.cards){
+  const {data}=await db.from('cards_public').select('roles').eq('id',me).maybeSingle();
+  if(data&&data.roles){for(const r of RK)if(data.roles[r])S.cards[r]={...fix(r,data.roles[r]),touched:true};paint();$('previewNote').textContent='הכרטיסים השמורים שלך';}
+ }
+ loadAll();setInterval(loadAll,15000);
+})();
+}
+</script>
+</body>
+</html>
