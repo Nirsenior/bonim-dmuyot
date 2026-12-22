@@ -136,10 +136,7 @@ textarea.fld{min-height:88px;resize:vertical}
 </div>
 
 <div class="pane" id="p_skills" hidden>
-<div class="g2">
 <div><label class="lbl" for="nick">כינוי לדמות</label><input class="fld" type="text" id="nick" maxlength="20"></div>
-<div><label class="lbl" for="arch">סגנון</label><select class="fld" id="arch"></select><div class="hint" id="archDesc"></div></div>
-</div>
 <div class="ap"><span>נקודות שנשארו לחלק</span><b class="num" id="left">0</b></div>
 <div id="stats"></div>
 <p class="hint">יכולות שמסומנות ״חשוב״ שוקלות יותר בציון (LV) של התפקיד.</p>
@@ -203,6 +200,9 @@ textarea.fld{min-height:88px;resize:vertical}
 {
 const BUDGET=450,MIN=40,MAX=99,STEP=5;
 const ROLES={
+ dev:{name:'חייל',full:'חייל מפתח',ph:'למשל: מכונת הקוד',
+  stats:[['code','קוד','כותב קוד נקי שעובד',2],['learn','למידה','לומד לבד טכנולוגיות חדשות',1.5],['own','אחריות','לוקח משימה ומביא אותה עד הסוף',1.5],['team','צוות','עוזר לאחרים ועובד טוב עם כולם',1],['field','מבצעי','מבין למה המוצר חשוב ללוחם',1],['inno','AI','עובד עם כלי AI ומשתפר בזכותם',1]],
+  exp:'מה הוא מצפה מהר״צ שלו',give:'מה הצוות יכול לצפות ממנו'},
  rashatz:{name:'ר״צ',full:'ראש צוות',ph:'למשל: הקפטן',
   stats:[['tech','טכני','מבין לעומק את התחום של הצוות',1.5],['lead','פיקוד','מוביל את הצוות ומגדל את האנשים',2],['dec','החלטות','מחליט לבד, גם כשיש לחץ',1.5],['talk','תקשורת','מדבר פתוח ונותן פידבק',1],['field','מבצעי','מכיר את הלוחם ואת שדה הקרב',1],['inno','למידה','לומד מהר ועובד עם AI',1]],
   exp:'מה הוא מצפה מהחיילים שלו',give:'מה החיילים יכולים לצפות ממנו'},
@@ -214,7 +214,6 @@ const ROLES={
   exp:'מה הוא מצפה מראשי הצוותים ומהמדור',give:'מה המדור יכול לצפות ממנו'}
 };
 const RK=Object.keys(ROLES);
-const ARCH=[['coach','המאמן','מפתח את האנשים שלו ונותן להם מקום לטעות'],['capt','הקפטן','מוביל מקדימה, ראשון בעבודה הקשה'],['arch','המומחה','כולם באים אליו עם הבעיה הכי קשה'],['link','המחבר','מחבר בין הצוות, השטח וההנהלה']];
 const TRAITS=['סומך על הצוות','מסביר את ה״למה״','חוגג הצלחות קטנות','מגבה את האנשים שלו','מכין מחליף','מוביל מקדימה','לומד מהר','מכיר את השטח','שומר על קור רוח','אומר את האמת','סוגר קצוות','מוביל ב-AI','יודע להגיד לא','חושב על המשתמש'];
 
 const SKIN=['#f6d5b8','#ecbf98','#d9a273','#b97f50','#8d5a35','#5f3b22'];
@@ -328,8 +327,8 @@ function avatarSVG(l,opt){
 }
 
 /* ---------- state ---------- */
-const blankCard=r=>({nick:'',arch:'coach',stats:Object.fromEntries(ROLES[r].stats.map(s=>[s[0],75])),traits:[],resp:'',expect:'',give:'',red:'',look:{...LOOK0},touched:false});
-let S={role:'rashatz',tab:'look',cat:'hair',cards:Object.fromEntries(RK.map(r=>[r,blankCard(r)]))},db=null,me=null,tok=null,all=[],hist=[];
+const blankCard=r=>({nick:'',stats:Object.fromEntries(ROLES[r].stats.map(s=>[s[0],75])),traits:[],resp:'',expect:'',give:'',red:'',look:{...LOOK0},touched:false});
+let S={role:'dev',tab:'look',cat:'hair',cards:Object.fromEntries(RK.map(r=>[r,blankCard(r)]))},db=null,me=null,tok=null,all=[],hist=[];
 const C=()=>S.cards[S.role],R=()=>ROLES[S.role];
 const used=(r,st)=>ROLES[r].stats.reduce((a,s)=>a+(+st[s[0]]||MIN),0);
 const ovr=(r,st)=>{let w=0,t=0;ROLES[r].stats.forEach(s=>{w+=s[3];t+=s[3]*(+st[s[0]]||MIN);});return Math.round(t/w);};
@@ -380,7 +379,6 @@ $('rnd').addEventListener('click',()=>{
 
 /* ---------- skills + deal ---------- */
 $('roles').innerHTML=RK.map(r=>`<button class="pbtn" type="button" role="tab" data-r="${r}">${ROLES[r].name}</button>`).join('');
-$('arch').innerHTML=ARCH.map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('');
 
 function paint(){
  const r=R(),c=C();
@@ -388,7 +386,7 @@ function paint(){
  for(const b of $('tabs').children){const on=b.dataset.p===S.tab;b.setAttribute('aria-selected',on);$('p_'+b.dataset.p).hidden=!on;}
  $('l_expect').textContent=r.exp;$('l_give').textContent=r.give;$('nick').placeholder=r.ph;
  $('stats').innerHTML=r.stats.map(s=>`<div class="stat"><div>${s[1]}${s[3]>1?' <span class="core">חשוב</span>':''}<small>${s[2]}</small></div><div class="bar"><i id="b_${s[0]}"></i></div><button class="pbtn" type="button" data-k="${s[0]}" data-d="-1" aria-label="להוריד ${s[1]}">−</button><button class="pbtn" type="button" data-k="${s[0]}" data-d="1" aria-label="להעלות ${s[1]}">+</button><output class="num" id="o_${s[0]}"></output></div>`).join('');
- $('nick').value=c.nick;$('arch').value=c.arch;
+ $('nick').value=c.nick;
  for(const k of['resp','expect','give','red'])$(k).value=c[k];
  hist=[];$('undo').disabled=true;
  renderLook();render();gallery();
@@ -399,10 +397,9 @@ function render(){
  const left=BUDGET-used(S.role,c.stats);$('left').textContent=left;
  const own=c.traits.filter(t=>!TRAITS.includes(t));
  $('traits').innerHTML=TRAITS.concat(own).map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="${c.traits.includes(t)}"${TRAITS.includes(t)?'':' class="own"'}>${esc(t)}</button>`).join('');
- $('archDesc').textContent=(ARCH.find(a=>a[0]===c.arch)||ARCH[0])[2];
- const a=ARCH.find(x=>x[0]===c.arch)||ARCH[0],p=PLATES[l.card]||PLATES.gold;
- $('nm').textContent=c.nick||a[1];$('nm').style.background=p[0];$('nm').style.color=p[1];
- $('lv').textContent='LV '+ovr(S.role,c.stats);$('roleTag').textContent='';$('stageTitle').textContent=r.full+' · '+a[1];
+ const p=PLATES[l.card]||PLATES.gold;
+ $('nm').textContent=c.nick||r.name;$('nm').style.background=p[0];$('nm').style.color=p[1];
+ $('lv').textContent='LV '+ovr(S.role,c.stats);$('roleTag').textContent='';$('stageTitle').textContent=r.full;
  $('stage').innerHTML=avatarSVG(l,{bg:1,live:1});
  persist();
 }
@@ -433,7 +430,6 @@ function addTrait(){
 $('addTrait').addEventListener('click',addTrait);
 $('newTrait').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTrait();}});
 $('f').addEventListener('input',e=>{const id=e.target.id;if(['nick','resp','expect','give','red'].includes(id)){C()[id]=e.target.value;touch();render();}});
-$('arch').addEventListener('change',e=>{C().arch=e.target.value;touch();render();});
 $('reset').addEventListener('click',()=>{S.cards[S.role]=blankCard(S.role);$('status').textContent='';paint();});
 
 $('f').addEventListener('submit',async e=>{
@@ -464,7 +460,7 @@ function gallery(){
  const cnt={};list.forEach(c=>c.traits.forEach(t=>cnt[t]=(cnt[t]||0)+1));
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top[0]?.[1]||1;
  $('pop').innerHTML=top.length?top.map(([t,n])=>`<div class="row"><span>${esc(t)}</span><div class="bar"><i style="width:${n/mx*100}%"></i></div><b class="num">${n}</b></div>`).join(''):'<p class="hint" style="margin:0">יופיע אחרי שיישמרו דמויות.</p>';
- $('cards').innerHTML=list.map((c,i)=>{const a=ARCH.find(x=>x[0]===c.arch)||ARCH[0];return `<article class="win gcard"><div class="gav" role="img" aria-label="${esc(c.nick||a[1])}">${avatarSVG(c.look,{bg:1})}</div><div class="in"><div class="top"><span class="nk">${esc(c.nick||a[1])}</span><span class="lv num">LV ${ovr(r,c.stats)}</span></div><span class="who">${esc(c.who||'משתתף')} · ${a[1]}</span>
+ $('cards').innerHTML=list.map((c,i)=>{const a=[0,rd.name];return `<article class="win gcard"><div class="gav" role="img" aria-label="${esc(c.nick||a[1])}">${avatarSVG(c.look,{bg:1})}</div><div class="in"><div class="top"><span class="nk">${esc(c.nick||a[1])}</span><span class="lv num">LV ${ovr(r,c.stats)}</span></div><span class="who">${esc(c.who||'משתתף')}</span>
  <details><summary>החוזה והיכולות</summary><p>${rd.stats.map(s=>`${s[1]} ${+c.stats[s[0]]||MIN}`).join(' · ')}</p>${c.traits.length?`<p><b>תכונות:</b> ${esc(c.traits.join(', '))}</p>`:''}
  ${[['אחריות',c.resp],[rd.exp,c.expect],[rd.give,c.give],['קו אדום',c.red]].filter(x=>lines(x[1]).length).map(x=>`<p><b>${esc(x[0])}:</b>\n${esc(lines(x[1]).join('\n'))}</p>`).join('')}</details></div></article>`;}).join('');
 }
