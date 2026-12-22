@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>בונים את הדמויות במדור</title>
-<meta name="description" content="בונה דמויות צ׳יבי מצוירות לראש צוות, מנהל מוצר וראש מדור. בוחרים תסרוקת, צבעים, זקן, כיסוי ראש ולבוש, מחלקים נקודות ליכולות וכותבים חוזה. כל הדמויות נשמרות לגלריה משותפת.">
+<meta name="description" content="בונה דמויות צ׳יבי בפיקסל ארט לראש צוות, מנהל מוצר וראש מדור. בוחרים תסרוקת, צבעים, זקן, כיסוי ראש ולבוש, מחלקים נקודות ליכולות וכותבים חוזה. כל הדמויות נשמרות לגלריה משותפת.">
 <script>
 window.RZ_CONFIG = {
   url: "https://mybjttubecmujkspcomk.supabase.co",
@@ -55,12 +55,11 @@ header p{margin:6px 0 0;color:#c9c3e8;max-width:58ch}
 .stagewin{position:sticky;top:10px}
 @media(max-width:880px){.stagewin{position:static}}
 .stage{padding:12px;display:grid;justify-items:center;gap:10px}
-#stage{width:100%;max-width:340px;aspect-ratio:200/262;border:4px solid var(--wood);overflow:hidden;background:#cfeeff}
-#stage svg,.gav svg,.item .th svg{display:block;width:100%;height:100%}
-.bob{animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(2px)}}
-.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+#stage{width:100%;max-width:340px;aspect-ratio:600/620;border:4px solid var(--wood);overflow:hidden;background:radial-gradient(ellipse 42% 6% at 50% 93%,#0000002e 60%,transparent 62%),linear-gradient(#a9dcff 0 62%,#cfeefa 62% 74%,#9ad38a 74%)}
+#stage canvas,.gav canvas{display:block;width:100%;height:100%}
+.item .th{width:76px;height:76px;object-fit:contain}
+.item .none{width:76px;height:76px;display:grid;place-items:center;font-weight:900;color:var(--mut)}
+
 .plate{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
 .plate .nm{padding:4px 14px;border:3px solid #000;font-weight:900;font-size:18px}
 .plate .lv{font-size:12px;color:var(--ink);background:var(--gold);border:3px solid var(--wood);padding:6px 8px}
@@ -71,7 +70,7 @@ header p{margin:6px 0 0;color:#c9c3e8;max-width:58ch}
 <section class="win stagewin" aria-label="תצוגת הדמות">
 <div class="ttl"><span id="stageTitle">הדמות</span><span class="num" style="font-size:11px" id="roleTag"></span></div>
 <div class="stage">
-<div id="stage" role="img" aria-label="הדמות שבניתם"></div>
+<div id="stage" role="img" aria-label="הדמות שבניתם"><canvas id="stageCv"></canvas></div>
 <div class="plate"><span class="lv num" id="lv">LV 75</span><span class="nm" id="nm"></span></div>
 <div class="tools"><button class="pbtn" type="button" id="rnd">מראה אקראי</button><button class="pbtn" type="button" id="undo" disabled>ביטול</button></div>
 <div class="note" id="previewNote">בוחרים קטגוריה ופריט, והדמות מתעדכנת</div>
@@ -88,7 +87,6 @@ header p{margin:6px 0 0;color:#c9c3e8;max-width:58ch}
 .cats button[aria-pressed=true]{background:var(--acc2);color:#062a26;font-weight:900}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .item{border:3px solid var(--wood);background:#d8c49a;padding:4px 4px 2px;cursor:pointer;display:grid;justify-items:center;gap:2px;min-height:44px}
-.item .th{width:76px;height:76px}
 .item .sw{width:70px;height:22px;border:3px solid #000;margin:27px 0}
 .item span{font-size:13px;font-weight:700;color:var(--ink)}
 .item[aria-pressed=true]{background:var(--gold);outline:3px solid var(--acc);outline-offset:-6px}
@@ -175,7 +173,7 @@ textarea.fld{min-height:88px;resize:vertical}
 .row b{font-size:11px;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:18px}
 .gcard{padding:0}
-.gav{aspect-ratio:200/262;border-bottom:4px solid var(--wood);overflow:hidden}
+.gav{aspect-ratio:600/620;background:linear-gradient(#a9dcff 0 62%,#cfeefa 62% 74%,#9ad38a 74%);border-bottom:4px solid var(--wood);overflow:hidden}
 .gcard .in{padding:8px 10px;display:grid;gap:4px}
 .gcard .top{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .gcard .nk{font-weight:900}
@@ -216,114 +214,34 @@ const ROLES={
 const RK=Object.keys(ROLES);
 const TRAITS=['סומך על הצוות','מסביר את ה״למה״','חוגג הצלחות קטנות','מגבה את האנשים שלו','מכין מחליף','מוביל מקדימה','לומד מהר','מכיר את השטח','שומר על קור רוח','אומר את האמת','סוגר קצוות','מוביל ב-AI','יודע להגיד לא','חושב על המשתמש'];
 
-const SKIN=['#f6d5b8','#ecbf98','#d9a273','#b97f50','#8d5a35','#5f3b22'];
-const HAIRC=['#1c1714','#3b2618','#6b4226','#c89a45','#e3c77a','#a8492a','#8c8c8c','#ece9e2','#2f6fd6','#d94f93','#2e9a63'];
-const EYEC=['#4a2d1a','#2b6aa8','#3e7d4a','#8a6a2e','#4b4b55'];
-const OUTC=['#4b5320','#2d3b2a','#1d2b44','#2a2a2e','#7a1f2b','#e8e4da','#3e5f8a','#c2622d'];
-const HATC=['#6b2b2b','#1f4d2e','#2b3a6b','#1d1d1d','#8a6a2e','#4b5320','#c2622d'];
-const L={
- face:[['oval','אובלי'],['round','עגול'],['square','מרובע']],
- hair:[['short','קצר'],['buzz','קצוץ'],['fade','פייד'],['curly','מתולתל'],['long','ארוך'],['bun','קוקו גבוה'],['ponytail','קוקו'],['mohawk','מוהוק'],['bald','קרחת']],
- beard:[['none','בלי'],['stubble','זיפים'],['full','זקן מלא'],['goatee','זקנקן'],['mustache','שפם']],
- brows:[['soft','רכות'],['thick','עבות'],['angry','נחושות']],
- expr:[['smile','חיוך'],['grin','צחוק'],['serious','רציני'],['smirk','חצי חיוך']],
- glasses:[['none','בלי'],['round','עגולות'],['square','מרובעות'],['shades','שמש']],
- hat:[['none','בלי'],['beret','כומתה'],['cap','מצחייה'],['helmet','קסדה'],['kippah','כיפה'],['beanie','כובע גרב']],
- outfit:[['uniform','מדים'],['fleece','פליז'],['hoodie','קפוצ׳ון'],['polo','פולו'],['shirt','מכופתרת']],
- card:[['gold','זהב'],['icon','שמנת'],['night','לילה'],['silver','כסף'],['future','טורקיז']]
-};
+const L={card:[['gold','זהב'],['icon','שמנת'],['night','לילה'],['silver','כסף'],['future','טורקיז']]};
 const PLATES={gold:['#f2c94c','#2a1a10'],icon:['#fff4dc','#2a1a10'],night:['#1e2750','#f2c94c'],silver:['#cfd6dd','#1b2530'],future:['#3fb6a8','#062a26']};
-const LOOK0={skin:SKIN[1],face:'oval',hair:'short',hairC:HAIRC[1],eyes:EYEC[0],brows:'soft',beard:'none',expr:'smile',glasses:'none',hat:'none',hatC:HATC[0],outfit:'uniform',outC:OUTC[0],headset:false,patch:true,card:'gold'};
+const LOOK0={face:1,hair:1,eyes:1,outfit:1,hat:0,weapon:0,acc:0,card:'gold'};
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hex=(v,d)=>/^#[0-9a-f]{6}$/i.test(v||'')?v:d;
 const pick=(v,list,d)=>list.some(x=>x[0]===v)?v:d;
-function cleanLook(l){l=l||{};return{skin:hex(l.skin,LOOK0.skin),face:pick(l.face,L.face,'oval'),hair:pick(l.hair,L.hair,'short'),hairC:hex(l.hairC,LOOK0.hairC),eyes:hex(l.eyes,LOOK0.eyes),brows:pick(l.brows,L.brows,'soft'),beard:pick(l.beard,L.beard,'none'),expr:pick(l.expr,L.expr,'smile'),glasses:pick(l.glasses,L.glasses,'none'),hat:pick(l.hat,L.hat,'none'),hatC:hex(l.hatC,LOOK0.hatC),outfit:pick(l.outfit,L.outfit,'uniform'),outC:hex(l.outC,LOOK0.outC),headset:!!l.headset,patch:l.patch!==false,card:pick(l.card,L.card,'gold')};}
+const iv=(v,lo,d)=>Number.isInteger(v)&&v>=lo&&v<=20?v:d;
+function cleanLook(l){l=l||{};return{face:iv(l.face,1,1),hair:iv(l.hair,1,1),eyes:iv(l.eyes,1,1),outfit:iv(l.outfit,1,1),hat:iv(l.hat,0,0),weapon:iv(l.weapon,0,0),acc:iv(l.acc,0,0),card:pick(l.card,L.card,'gold')};}
 function rgb(h){if(h.length===4)h='#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];const n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255];}
 function shade(h,a){let[r,g,b]=rgb(h);const f=a<0?0:255,t=Math.abs(a);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);}
 function mix(a,b,t){const x=rgb(a),y=rgb(b);return'#'+((1<<24)|(Math.round(x[0]+(y[0]-x[0])*t)<<16)|(Math.round(x[1]+(y[1]-x[1])*t)<<8)|Math.round(x[2]+(y[2]-x[2])*t)).toString(16).slice(1);}
 
-/* ---------- chibi SVG avatar engine ---------- */
-let UID=0;const K='#2b1d2e';
-const ST=`stroke="${K}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
-const HEAD={oval:'M100 44C134 44 156 68 156 100C156 134 132 156 100 156C68 156 44 134 44 100C44 68 66 44 100 44Z',round:'M100 42C138 42 158 66 158 100C158 136 134 154 100 154C66 154 42 136 42 100C42 66 62 42 100 42Z',square:'M62 46H138C150 46 156 54 156 66V122C156 144 134 156 100 156C66 156 44 144 44 122V66C44 54 50 46 62 46Z'};
-function avatarSVG(l,opt){
- opt=opt||{};const id='av'+(++UID);
- const s=l.skin,sd=shade(s,-.18),sl=shade(s,.3),h=l.hairC,hd=shade(h,-.3),o=l.outC,od=shade(o,-.28),ol=shade(o,.25),hc=l.hatC,hcd=shade(hc,-.28),e=l.eyes;
- const capHat=['helmet','beanie','cap'].includes(l.hat);
- const pants=l.outfit==='uniform'?shade(o,-.12):'#34405e';
- const HF=`url(#${id}h)`;
- const defs=`<defs>
- <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(h,.28)}"/><stop offset=".5" stop-color="${h}"/><stop offset="1" stop-color="${shade(h,-.22)}"/></linearGradient>
- <linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(e,-.5)}"/><stop offset=".55" stop-color="${e}"/><stop offset="1" stop-color="${shade(e,.5)}"/></linearGradient>
- <linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${ol}"/><stop offset=".45" stop-color="${o}"/><stop offset="1" stop-color="${od}"/></linearGradient>
- <linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e6f6ff"/></linearGradient>
- <clipPath id="${id}c"><path d="${HEAD[l.face]}"/></clipPath>
- </defs>`;
- const bg=opt.bg?`<rect width="200" height="262" fill="url(#${id}k)"/><circle cx="166" cy="38" r="16" fill="#fff6c8"/><g fill="#fff" opacity=".9"><ellipse cx="38" cy="44" rx="20" ry="8"/><ellipse cx="52" cy="38" rx="13" ry="9"/><ellipse cx="146" cy="78" rx="16" ry="6"/><ellipse cx="156" cy="73" rx="10" ry="7"/></g><path d="M0 214C30 196 58 200 84 210C112 196 150 192 200 210V262H0Z" fill="#b6e3a8"/><path d="M14 246Q100 230 186 246L182 262H18Z" fill="#7cc464" ${ST}/><path d="M24 250Q100 238 176 250" stroke="#9fdc84" stroke-width="3" fill="none"/>`:'';
- const backHair=(l.hair==='long'&&l.hat!=='helmet'&&l.hat!=='beanie')?`<path d="M42 100C38 50 66 30 100 30C134 30 162 50 158 100L164 196C152 210 132 208 128 194L130 132H70L72 194C68 208 48 210 36 196Z" fill="${HF}" ${ST}/>`:
-  (l.hair==='ponytail'&&!capHat)?`<path d="M146 78C176 86 188 126 174 168C168 182 154 186 150 176C162 150 162 112 140 94Z" fill="${HF}" ${ST}/><path d="M162 104C170 122 170 142 164 158" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/>`:'';
- const legs=`<path d="M82 200H97V236H82Z" fill="${pants}" ${ST}/><path d="M103 200H118V236H103Z" fill="${pants}" ${ST}/><path d="M76 236C76 230 98 230 98 236V246H74C72 246 72 238 76 236Z" fill="#3b3346" ${ST}/><path d="M102 236C102 230 124 230 124 236C128 238 128 246 126 246H102Z" fill="#3b3346" ${ST}/><path d="M80 240H92M106 240H118" stroke="#6b6378" stroke-width="2"/>`;
- const arms=`<path d="M74 158C60 164 54 182 56 198H70C70 184 72 172 80 166Z" fill="${o}" ${ST}/><path d="M126 158C140 164 146 182 144 198H130C130 184 128 172 120 166Z" fill="${od}" ${ST}/><circle cx="63" cy="202" r="8" fill="${s}" ${ST}/><circle cx="137" cy="202" r="8" fill="${s}" ${ST}/>`;
- const torso=`<path d="M72 152C80 146 120 146 128 152L132 206C120 212 80 212 68 206Z" fill="url(#${id}o)" ${ST}/>`;
- const det={
-  uniform:`<path d="M84 150L100 170L116 150L124 156L106 178H94L76 156Z" fill="${od}" ${ST}/><path d="M92 158L100 168L108 158L104 154H96Z" fill="${sd}"/><rect x="76" y="176" width="16" height="12" rx="2" fill="${od}" stroke="${K}" stroke-width="2"/><rect x="108" y="176" width="16" height="12" rx="2" fill="${od}" stroke="${K}" stroke-width="2"/><path d="M76 180H92M108 180H124" stroke="${ol}" stroke-width="2"/><rect x="69" y="198" width="62" height="6" fill="#4a3a26" stroke="${K}" stroke-width="2"/><rect x="96" y="197" width="8" height="8" fill="#e2bd72" stroke="${K}" stroke-width="1.5"/>`,
-  fleece:`<path d="M82 150Q100 160 118 150L120 162Q100 172 80 162Z" fill="${od}" ${ST}/><path d="M100 166V208" stroke="${K}" stroke-width="2.5"/><rect x="97" y="168" width="6" height="8" rx="1" fill="#d8d8d8" stroke="${K}" stroke-width="1.5"/>`,
-  hoodie:`<path d="M74 152Q100 182 126 152Q132 162 122 170Q100 186 78 170Q68 162 74 152Z" fill="${od}" ${ST}/><path d="M92 172V190M108 172V190" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M84 190H116L114 204H86Z" fill="${od}" stroke="${K}" stroke-width="2"/>`,
-  polo:`<path d="M86 150L100 164L114 150L122 156L110 166L100 160L90 166L78 156Z" fill="${ol}" ${ST}/><path d="M100 160V182" stroke="${K}" stroke-width="2"/><circle cx="100" cy="168" r="2" fill="${K}"/><circle cx="100" cy="176" r="2" fill="${K}"/>`,
-  shirt:`<path d="M84 150L100 166L116 150L122 158L106 172L100 166L94 172L78 158Z" fill="#fff" ${ST}/><path d="M100 166V210" stroke="${od}" stroke-width="2.5"/><circle cx="100" cy="180" r="2.2" fill="${K}"/><circle cx="100" cy="194" r="2.2" fill="${K}"/>`
- }[l.outfit];
- const patch=l.patch?`<g transform="translate(116 182)"><rect x="-8" y="-7" width="16" height="14" rx="3" fill="#3a2a14" ${ST.replace('3"','2"')}/><path d="M-5 3L0 -3L5 3" stroke="#f2c94c" stroke-width="2.5" fill="none"/></g>`:'';
- const neck=`<rect x="89" y="140" width="22" height="16" rx="6" fill="${sd}" ${ST}/>`;
- const ears=`<circle cx="45" cy="106" r="11" fill="${s}" ${ST}/><circle cx="155" cy="106" r="11" fill="${s}" ${ST}/><path d="M44 102Q40 106 44 110M156 102Q160 106 156 110" stroke="${sd}" stroke-width="2.5" fill="none"/>`;
- const head=`<path d="${HEAD[l.face]}" fill="${s}" ${ST}/><g clip-path="url(#${id}c)"><ellipse cx="164" cy="112" rx="34" ry="74" fill="${sd}" opacity=".45"/><ellipse cx="74" cy="70" rx="22" ry="12" fill="${sl}" opacity=".5"/></g>`;
- const eye=(cx)=>opt.blink?`<path d="M${cx-13} 110Q${cx} 117 ${cx+13} 110" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/>`:
-  `<ellipse cx="${cx}" cy="108" rx="13.5" ry="15.5" fill="#fff" stroke="${K}" stroke-width="2.5"/><ellipse cx="${cx}" cy="110" rx="10.5" ry="13" fill="url(#${id}e)"/><ellipse cx="${cx}" cy="111" rx="5" ry="7" fill="#1a1220"/><ellipse cx="${cx-4}" cy="104" rx="4" ry="4.6" fill="#fff"/><circle cx="${cx+4.5}" cy="117" r="2" fill="#fff" opacity=".85"/><path d="M${cx-15} 102Q${cx} 88 ${cx+15} 102" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
- const eyes=`<g class="eyes">${eye(76)}${eye(124)}</g>`;
- const bw=l.brows==='thick'?7:4.5;
- const brows={soft:'M64 86Q75 79 88 84M112 84Q125 79 136 86',thick:'M64 86Q75 78 88 84M112 84Q125 78 136 86',angry:'M64 80L88 88M136 80L112 88'}[l.brows];
- const browsSvg=`<path d="${brows}" stroke="${hd}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
- const blush=l.expr!=='serious'?`<g fill="#ff8a8a" opacity=".42"><ellipse cx="62" cy="128" rx="10" ry="6"/><ellipse cx="138" cy="128" rx="10" ry="6"/></g><path d="M58 127l3-4M63 128l3-4M134 127l3-4M139 128l3-4" stroke="#e86a6a" stroke-width="1.6" opacity=".6"/>`:'';
- const nose=`<path d="M101 120Q97 126 102 127" stroke="${sd}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
- const beard={none:'',
-  stubble:`<path d="M52 116C56 146 76 156 100 156C124 156 144 146 148 116C140 132 122 141 100 141C78 141 60 132 52 116Z" fill="${h}" opacity=".28"/>`,
-  full:`<path d="M48 110C50 150 74 168 100 168C126 168 150 150 152 110C146 128 134 138 122 138C116 132 108 129 100 129C92 129 84 132 78 138C66 138 54 128 48 110Z" fill="${HF}" ${ST}/>`,
-  goatee:`<path d="M90 140C90 152 94 160 100 162C106 160 110 152 110 140C104 144 96 144 90 140Z" fill="${HF}" ${ST}/><path d="M86 130C92 125 98 127 100 130C102 127 108 125 114 130C108 133 102 133 100 131C98 133 92 133 86 130Z" fill="${h}" ${ST.replace('3"','2"')}/>`,
-  mustache:`<path d="M84 130C90 123 98 125 100 129C102 125 110 123 116 130C110 133 104 133 100 131C96 133 90 133 84 130Z" fill="${h}" ${ST.replace('3"','2"')}/>`}[l.beard];
- const mouth={smile:`<path d="M92 136Q100 144 108 136" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-  grin:`<path d="M87 134Q100 133 113 134Q111 150 100 150Q89 150 87 134Z" fill="#7a2a33" stroke="${K}" stroke-width="2.5"/><path d="M90 135H110V139H90Z" fill="#fff"/><ellipse cx="100" cy="146" rx="6" ry="3" fill="#f07c86"/>`,
-  serious:`<path d="M93 139H107" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`,
-  smirk:`<path d="M92 139Q102 141 110 133" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`}[l.expr];
- const shine=(d)=>`<path d="${d}" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/>`;
- let top='';
- if(!capHat){
-  top={
-   short:`<path d="M44 106C38 60 62 34 100 34C140 34 164 60 156 106L150 94C148 80 142 72 134 66L128 82L118 66L108 84L98 64L86 82L78 66L68 84C60 88 52 96 48 106Z" fill="${HF}" ${ST}/>${shine('M70 50Q100 38 132 50')}`,
-   buzz:`<path d="M47 98C45 58 70 42 100 42C130 42 155 58 153 98C146 74 126 62 100 62C74 62 54 74 47 98Z" fill="${mix(h,s,.25)}" ${ST}/>${shine('M74 52Q100 44 126 52')}`,
-   fade:`<path d="M46 104C46 84 50 74 58 68L60 96Z" fill="${h}" opacity=".35"/><path d="M154 104C154 84 150 74 142 68L140 96Z" fill="${h}" opacity=".35"/><path d="M56 82C56 46 78 30 100 30C124 30 146 46 144 82C134 68 120 62 100 62C82 62 66 68 56 82Z" fill="${HF}" ${ST}/>${shine('M72 44Q100 32 128 44')}`,
-   curly:[[52,96,14],[50,74,15],[62,54,16],[82,40,17],[104,36,17],[126,42,16],[142,58,15],[150,78,14],[150,98,13],[76,62,12],[100,58,12],[124,64,12]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${HF}" ${ST}/>`).join('')+`<g fill="#fff" opacity=".5"><circle cx="80" cy="34" r="4"/><circle cx="104" cy="30" r="4"/><circle cx="128" cy="36" r="4"/></g>`,
-   long:`<path d="M44 108C40 60 64 34 100 34C138 34 160 60 156 108C150 84 140 70 124 62C112 76 88 84 64 80C54 88 48 98 44 108Z" fill="${HF}" ${ST}/><path d="M46 100C40 130 44 160 52 178C58 160 60 130 58 104Z" fill="${HF}" ${ST}/><path d="M154 100C160 130 156 160 148 178C142 160 140 130 142 104Z" fill="${HF}" ${ST}/>${shine('M70 50Q100 38 132 50')}`,
-   bun:`<circle cx="100" cy="30" r="18" fill="${HF}" ${ST}/><path d="M46 100C44 58 70 40 100 40C130 40 156 58 154 100C146 76 126 64 100 64C74 64 54 76 46 100Z" fill="${HF}" ${ST}/>${shine('M72 52Q100 42 128 52')}${shine('M92 22Q100 18 108 22')}`,
-   ponytail:`<path d="M46 102C44 58 70 38 100 38C130 38 156 58 154 102C148 80 134 68 118 64C106 74 86 76 70 72C58 80 50 90 46 102Z" fill="${HF}" ${ST}/><circle cx="148" cy="72" r="7" fill="#e86a8a" ${ST}/>${shine('M70 50Q100 40 130 50')}`,
-   mohawk:`<path d="M50 96C50 74 66 60 84 56V70C70 74 58 84 50 96Z" fill="${mix(h,s,.55)}"/><path d="M150 96C150 74 134 60 116 56V70C130 74 142 84 150 96Z" fill="${mix(h,s,.55)}"/><path d="M86 66C84 42 90 16 100 8C110 16 116 42 114 66Z" fill="${HF}" ${ST}/>${shine('M98 16Q96 34 98 54')}`,
-   bald:`<ellipse cx="86" cy="58" rx="16" ry="6" fill="#fff" opacity=".35"/>`
-  }[l.hair];
- }else if(l.hat==='cap'&&l.hair!=='bald'&&l.hair!=='buzz'){top=`<path d="M48 82C44 96 46 108 50 116L58 96Z" fill="${HF}" ${ST}/><path d="M152 82C156 96 154 108 150 116L142 96Z" fill="${HF}" ${ST}/>`;}
- const glasses={none:'',
-  round:`<g fill="#fff" fill-opacity=".15" stroke="${K}" stroke-width="3.5"><circle cx="76" cy="108" r="17"/><circle cx="124" cy="108" r="17"/></g><path d="M93 106Q100 101 107 106M59 104L46 100M141 104L154 100" stroke="${K}" stroke-width="3.5" fill="none"/>`,
-  square:`<g fill="#fff" fill-opacity=".15" stroke="${K}" stroke-width="3.5"><rect x="58" y="94" width="36" height="28" rx="6"/><rect x="106" y="94" width="36" height="28" rx="6"/></g><path d="M94 104H106M58 102L46 99M142 102L154 99" stroke="${K}" stroke-width="3.5"/>`,
-  shades:`<g fill="#1b1e24" stroke="${K}" stroke-width="3"><path d="M56 96H96V108C96 120 88 124 76 124C64 124 56 118 56 108Z"/><path d="M104 96H144V108C144 118 136 124 124 124C112 124 104 120 104 108Z"/></g><path d="M96 100H104M56 100L46 98M144 100L154 98" stroke="${K}" stroke-width="3.5"/><path d="M64 102L74 102M112 102L122 102" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>`}[l.glasses];
- const hat={none:'',
-  beret:`<path d="M38 80C40 42 92 24 134 30C164 34 174 58 166 70C130 60 80 62 38 80Z" fill="${hc}" ${ST}/><path d="M38 80C80 62 130 60 166 70L164 82C130 72 82 74 40 92Z" fill="${hcd}" ${ST}/><circle cx="66" cy="68" r="7" fill="#f2c94c" ${ST.replace('3"','2"')}/>${shine('M70 40Q100 30 128 36')}`,
-  cap:`<path d="M46 84C46 46 70 28 100 28C130 28 154 46 154 84Z" fill="${hc}" ${ST}/><path d="M48 82C30 82 14 88 10 96C30 100 62 96 102 90L100 80Z" fill="${hcd}" ${ST}/><path d="M100 30V82M76 34Q70 56 72 82M124 34Q130 56 128 82" stroke="${hcd}" stroke-width="2.5" fill="none"/><circle cx="100" cy="29" r="5" fill="${hcd}" ${ST.replace('3"','2"')}/>${shine('M66 46Q80 36 96 34')}`,
-  helmet:`<path d="M34 94C34 44 64 22 100 22C136 22 166 44 166 94Z" fill="#62743f" ${ST}/><path d="M30 90H170V102H30Z" fill="#4b5a2f" ${ST}/><path d="M50 102C50 130 58 150 70 160M150 102C150 130 142 150 130 160" stroke="#2e3420" stroke-width="3.5" fill="none"/><g stroke="#4b5a2f" stroke-width="3" fill="none"><path d="M48 70Q100 40 152 70"/><path d="M60 50L140 86M140 50L60 86"/></g>${shine('M60 52Q80 34 104 30')}`,
-  kippah:`<path d="M74 48C76 36 124 36 126 48C116 44 84 44 74 48Z" fill="${hc}" ${ST}/><path d="M74 48C86 52 114 52 126 48" stroke="${K}" stroke-width="2" fill="none"/>`,
-  beanie:`<path d="M44 86C44 44 70 26 100 26C130 26 156 44 156 86Z" fill="${hc}" ${ST}/><rect x="40" y="72" width="120" height="20" rx="8" fill="${hcd}" ${ST}/><path d="M52 74V90M64 74V90M76 74V90M88 74V90M100 74V90M112 74V90M124 74V90M136 74V90M148 74V90" stroke="${shade(hc,-.45)}" stroke-width="2"/><circle cx="100" cy="22" r="11" fill="${hcd}" ${ST}/>${shine('M64 46Q84 34 104 32')}`}[l.hat];
- const headset=l.headset?`<path d="M40 104C34 40 166 40 160 104" stroke="#26282e" stroke-width="7" fill="none"/><rect x="30" y="92" width="16" height="28" rx="7" fill="#26282e" ${ST}/><rect x="154" y="92" width="16" height="28" rx="7" fill="#26282e" ${ST}/><path d="M40 120C42 138 60 146 80 142" stroke="#26282e" stroke-width="4" fill="none"/><circle cx="82" cy="142" r="5" fill="#666b75" ${ST.replace('3"','2"')}/>`:'';
- const shadow=`<ellipse cx="100" cy="248" rx="44" ry="6" fill="#000" opacity=".18"/>`;
- const vb=opt.crop?'24 6 152 150':'0 0 200 262';
- return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${bg}${shadow}<g class="${opt.live?'bob':''}">${backHair}${legs}${arms}${torso}${det}${patch}${neck}${ears}${head}${blush}${eyes}${browsSvg}${nose}${beard}${mouth}${top}${glasses}${hat}${headset}</g></svg>`;
+/* ---------- layered character engine ---------- */
+const ORDER=['outfit','face','eyes','hair','hat','weapon','acc'];
+const FILE={face:'face',hair:'hair',eyes:'eyes',outfit:'outfit',hat:'hat',weapon:'weapon',acc:'accessory'};
+const VIEW={full:[20,10,600,620],head:[90,20,460,440],outfit:[190,330,290,290],weapon:[340,300,220,270],acc:[20,380,150,150]};
+const IMG={};
+function img(k,i){const key=k+i;if(!IMG[key])IMG[key]=new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=`layers/${FILE[k]}-${String(i).padStart(2,'0')}.png`;});return IMG[key];}
+const drawTok=new WeakMap();
+async function drawChar(cv,l,view){
+ const v=VIEW[view||'full'],tok={};drawTok.set(cv,tok);
+ const ims=await Promise.all(ORDER.filter(k=>l[k]>0).map(k=>img(k,l[k])));
+ if(drawTok.get(cv)!==tok)return;
+ if(cv.width!==v[2])cv.width=v[2];if(cv.height!==v[3])cv.height=v[3];
+ const x=cv.getContext('2d');x.clearRect(0,0,v[2],v[3]);
+ for(const im of ims)if(im)x.drawImage(im,v[0],v[1],v[2],v[3],0,0,v[2],v[3]);
 }
 
 /* ---------- state ---------- */
@@ -337,34 +255,30 @@ const fix=(r,c)=>{const b=blankCard(r);c=c||{};return{...b,...c,stats:{...b.stat
 
 /* ---------- look categories ---------- */
 const CATS=[
- {k:'hair',n:'תסרוקת',opt:'hair',crop:1,col:['hairC',HAIRC,'צבע שיער']},
- {k:'skin',n:'עור',col:['skin',SKIN,'גוון עור'],opt:'face',crop:1},
- {k:'beard',n:'זקן',opt:'beard',crop:1,col:['hairC',HAIRC,'צבע זקן']},
- {k:'brows',n:'גבות',opt:'brows',crop:1},
- {k:'eyes',n:'עיניים',opt:'expr',crop:1,col:['eyes',EYEC,'צבע עיניים']},
- {k:'glasses',n:'משקפיים',opt:'glasses',crop:1},
- {k:'hat',n:'כיסוי ראש',opt:'hat',crop:1,col:['hatC',HATC,'צבע']},
- {k:'outfit',n:'לבוש',opt:'outfit',col:['outC',OUTC,'צבע לבוש']},
- {k:'extra',n:'אביזרים'},
- {k:'card',n:'שלט שם',opt:'card'}
+ {k:'face',n:'פנים ועור',v:'head'},
+ {k:'hair',n:'שיער',v:'head'},
+ {k:'eyes',n:'עיניים',v:'head'},
+ {k:'outfit',n:'לבוש',v:'outfit'},
+ {k:'hat',n:'כובע',v:'head',opt:1},
+ {k:'weapon',n:'ביד',v:'weapon',opt:1,solo:1},
+ {k:'acc',n:'חבר קטן',v:'acc',opt:1,solo:1},
+ {k:'card',n:'שלט שם'}
 ];
 $('cats').innerHTML=CATS.map(c=>`<button type="button" data-c="${c.k}">${c.n}</button>`).join('');
 
 function renderLook(){
  const c=CATS.find(x=>x.k===S.cat)||CATS[0],l=C().look;
  for(const b of $('cats').children)b.setAttribute('aria-pressed',b.dataset.c===c.k);
- let items=[];
- if(c.k==='extra')items=[['headset',true,'אוזניות קשר'],['headset',false,'בלי אוזניות'],['patch',true,'פאץ׳ המדור'],['patch',false,'בלי פאץ׳']];
- else items=L[c.opt].map(o=>[c.opt,o[0],o[1]]);
- $('items').innerHTML=items.map((it,i)=>`<button type="button" class="item" data-i="${i}" aria-pressed="${l[it[0]]===it[1]}">${c.k==='card'?`<div class="sw" style="background:${PLATES[it[1]][0]}"></div>`:`<div class="th">${avatarSVG({...l,[it[0]]:it[1]},{crop:c.crop})}</div>`}<span>${esc(it[2])}</span></button>`).join('');
- $('items').onclick=e=>{const b=e.target.closest('.item');if(!b)return;const it=items[+b.dataset.i];pushHist();C().look[it[0]]=it[1];C().touched=true;renderLook();render();};
- if(c.col){
-  const [key,list,lab]=c.col;
-  $('pal').hidden=false;
-  $('pal').innerHTML=`<b>${lab}</b>`+list.map(v=>`<button type="button" data-v="${v}" style="background:${v}" aria-label="${lab} ${v}" aria-pressed="${l[key]===v}"></button>`).join('')+(key==='skin'?'':`<label class="hint">אחר <input type="color" id="cc" value="${l[key]}" aria-label="${lab} בחירה חופשית"></label>`);
-  $('pal').onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;pushHist();C().look[key]=b.dataset.v;C().touched=true;renderLook();render();};
-  const cc=$('cc');if(cc){cc.oninput=()=>{if(!cc._h){pushHist();cc._h=1;}C().look[key]=hex(cc.value,C().look[key]);C().touched=true;render();};cc.onchange=()=>{cc._h=0;renderLook();};}
- }else{$('pal').hidden=true;$('pal').innerHTML='';}
+ let items;
+ if(c.k==='card')items=L.card.map(o=>[o[0],o[1]]);
+ else{items=[];if(c.opt)items.push([0,'בלי']);for(let i=1;i<=20;i++)items.push([i,String(i)]);}
+ $('items').innerHTML=items.map((it,i)=>{
+  const on=l[c.k]===it[0];
+  const vis=c.k==='card'?`<div class="sw" style="background:${PLATES[it[0]][0]}"></div>`:(it[0]===0&&c.solo)?`<div class="none">בלי</div>`:`<canvas class="th" data-i="${i}"></canvas>`;
+  return `<button type="button" class="item" data-i="${i}" aria-pressed="${on}" aria-label="${c.n} ${esc(it[1])}">${vis}${c.k==='card'?`<span>${esc(it[1])}</span>`:''}</button>`;}).join('');
+ $('items').querySelectorAll('canvas').forEach(cv=>{const v=items[+cv.dataset.i][0];drawChar(cv,c.solo?{[c.k]:v}:{...l,[c.k]:v},c.v);});
+ $('items').onclick=e=>{const b=e.target.closest('.item');if(!b)return;pushHist();C().look[c.k]=items[+b.dataset.i][0];C().touched=true;renderLook();render();};
+ $('pal').hidden=true;$('pal').innerHTML='';
 }
 $('cats').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.c;if(!k)return;S.cat=k;renderLook();persist();});
 
@@ -373,7 +287,8 @@ $('undo').addEventListener('click',()=>{const p=hist.pop();if(p){C().look=cleanL
 const any=a=>a[Math.floor(Math.random()*a.length)];
 $('rnd').addEventListener('click',()=>{
  pushHist();const l=C().look;
- Object.assign(l,{skin:any(SKIN),face:any(L.face)[0],hair:any(L.hair)[0],hairC:any(HAIRC.slice(0,8)),eyes:any(EYEC),brows:any(L.brows)[0],beard:any(L.beard)[0],expr:any(L.expr)[0],glasses:any([...L.glasses,['none'],['none']])[0],hat:any([...L.hat,['none'],['none']])[0],hatC:any(HATC),outfit:any(L.outfit)[0],outC:any(OUTC),headset:Math.random()<.3});
+ const r20=()=>1+Math.floor(Math.random()*20),maybe=()=>Math.random()<.55?r20():0;
+ Object.assign(l,{face:r20(),hair:r20(),eyes:r20(),outfit:r20(),hat:maybe(),weapon:maybe(),acc:maybe()});
  C().touched=true;renderLook();render();
 });
 
@@ -400,7 +315,7 @@ function render(){
  const p=PLATES[l.card]||PLATES.gold;
  $('nm').textContent=c.nick||r.name;$('nm').style.background=p[0];$('nm').style.color=p[1];
  $('lv').textContent='LV '+ovr(S.role,c.stats);$('roleTag').textContent='';$('stageTitle').textContent=r.full;
- $('stage').innerHTML=avatarSVG(l,{bg:1,live:1});
+ drawChar($('stageCv'),l,'full');
  persist();
 }
 const touch=()=>{C().touched=true;};
@@ -460,9 +375,10 @@ function gallery(){
  const cnt={};list.forEach(c=>c.traits.forEach(t=>cnt[t]=(cnt[t]||0)+1));
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=top[0]?.[1]||1;
  $('pop').innerHTML=top.length?top.map(([t,n])=>`<div class="row"><span>${esc(t)}</span><div class="bar"><i style="width:${n/mx*100}%"></i></div><b class="num">${n}</b></div>`).join(''):'<p class="hint" style="margin:0">יופיע אחרי שיישמרו דמויות.</p>';
- $('cards').innerHTML=list.map((c,i)=>{const a=[0,rd.name];return `<article class="win gcard"><div class="gav" role="img" aria-label="${esc(c.nick||a[1])}">${avatarSVG(c.look,{bg:1})}</div><div class="in"><div class="top"><span class="nk">${esc(c.nick||a[1])}</span><span class="lv num">LV ${ovr(r,c.stats)}</span></div><span class="who">${esc(c.who||'משתתף')}</span>
+ $('cards').innerHTML=list.map((c,i)=>{const a=[0,rd.name];return `<article class="win gcard"><div class="gav" role="img" aria-label="${esc(c.nick||a[1])}"><canvas data-g="${i}"></canvas></div><div class="in"><div class="top"><span class="nk">${esc(c.nick||a[1])}</span><span class="lv num">LV ${ovr(r,c.stats)}</span></div><span class="who">${esc(c.who||'משתתף')}</span>
  <details><summary>החוזה והיכולות</summary><p>${rd.stats.map(s=>`${s[1]} ${+c.stats[s[0]]||MIN}`).join(' · ')}</p>${c.traits.length?`<p><b>תכונות:</b> ${esc(c.traits.join(', '))}</p>`:''}
  ${[['אחריות',c.resp],[rd.exp,c.expect],[rd.give,c.give],['קו אדום',c.red]].filter(x=>lines(x[1]).length).map(x=>`<p><b>${esc(x[0])}:</b>\n${esc(lines(x[1]).join('\n'))}</p>`).join('')}</details></div></article>`;}).join('');
+ $('cards').querySelectorAll('canvas[data-g]').forEach(cv=>drawChar(cv,list[+cv.dataset.g].look,'full'));
 }
 
 /* ---------- boot ---------- */
